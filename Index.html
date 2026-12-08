@@ -88,7 +88,7 @@
     .login-card .subtext { margin: 0 0 32px; color: var(--muted); font-size: 14px; line-height: 1.7; }
     .field { display: grid; gap: 8px; margin: 18px 0; }
     .field label { color: #425968; font-size: 13px; font-weight: 700; }
-    .field input, .field select {
+    .field input:not([type="radio"]), .field select {
       width: 100%;
       height: 49px;
       padding: 0 14px;
@@ -99,7 +99,24 @@
       color: var(--ink);
       transition: border .18s, box-shadow .18s;
     }
-    .field input:focus, .field select:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(8,126,131,.12); }
+    .field input:not([type="radio"]):focus, .field select:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(8,126,131,.12); }
+    .field textarea { width: 100%; min-height: 100px; padding: 12px 14px; border: 1px solid #d9e4e8; border-radius: 10px; outline: 0; background: #fff; color: var(--ink); font: inherit; resize: vertical; transition: border .18s, box-shadow .18s; }
+    .field textarea:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(8,126,131,.12); }
+    .field input[readonly] { background: #eef3f4; color: #526872; }
+    .field[hidden] { display: none; }
+    .field-label { color: #425968; font-size: 13px; font-weight: 700; }
+    .required-mark { color: #a33d38; }
+    .choice-group { display: flex; flex-wrap: wrap; gap: 10px 20px; }
+    .choice-option { display: inline-flex; min-height: 42px; align-items: center; gap: 8px; color: var(--ink); font-size: 14px; font-weight: 600; }
+    .choice-option input { width: 18px; height: 18px; margin: 0; padding: 0; border: 0; border-radius: 50%; outline: 0; background: transparent; box-shadow: none; accent-color: var(--teal); }
+    .choice-option input:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; box-shadow: none; }
+    .registration-modal { width: min(100%, 820px); }
+    .registration-note { margin: 0 0 14px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .registration-modal .form-grid .field { align-content: start; margin: 6px 0; }
+    .registration-modal .form-grid .field .registration-note { margin: 0; line-height: 1.5; }
+    .registration-modal .form-grid .annual-training-fields { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+    .registration-modal .form-grid .registration-note-field { grid-column: 1 / -1; }
+    .registration-modal .registration-warning { color: #9a3e18; font-weight: 700; }
     .primary-button {
       min-height: 48px;
       padding: 0 19px;
@@ -127,20 +144,20 @@
       justify-content: space-between;
       gap: 20px;
       padding: 0 34px;
-      border-bottom: 1px solid var(--line);
-      background: rgba(255,255,255,.94);
+      border-bottom: 1px solid #064f55;
+      background: linear-gradient(135deg, #075d65, #087f82);
       backdrop-filter: blur(12px);
     }
-    .topbar-brand { display: flex; align-items: center; gap: 12px; color: var(--teal-dark); font-weight: 800; }
-    .topbar-brand .brand-symbol { width: 38px; height: 38px; border: 0; background: var(--teal-light); font-size: 20px; }
+    .topbar-brand { display: flex; align-items: center; gap: 12px; color: #fff; font-weight: 800; }
+    .topbar-brand .brand-symbol { width: 38px; height: 38px; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.12); color: #d8f4ef; font-size: 20px; }
     .topbar-right { display: flex; align-items: center; gap: 18px; }
-    .role-tag { padding: 6px 10px; border-radius: 999px; background: var(--teal-light); color: var(--teal-dark); font-size: 12px; font-weight: 700; }
+    .role-tag { padding: 6px 10px; border: 1px solid rgba(255,255,255,.18); border-radius: 999px; background: rgba(255,255,255,.14); color: #effaf8; font-size: 12px; font-weight: 700; }
     .user-chip { display: flex; align-items: center; gap: 10px; }
     .avatar { display: grid; width: 37px; height: 37px; place-items: center; border-radius: 50%; background: #d9eeeb; color: var(--teal-dark); font-weight: 800; }
-    .user-chip-name { font-size: 13px; font-weight: 700; }
-    .user-chip-unit { margin-top: 2px; color: var(--muted); font-size: 11px; }
-    .text-button { padding: 8px 10px; border: 0; background: transparent; color: var(--muted); font-size: 13px; }
-    .text-button:hover { color: var(--teal-dark); }
+    .user-chip-name { color: #fff; font-size: 13px; font-weight: 700; }
+    .user-chip-unit { margin-top: 2px; color: rgba(255,255,255,.72); font-size: 11px; }
+    .text-button { padding: 8px 10px; border: 0; background: transparent; color: #d7efec; font-size: 13px; }
+    .text-button:hover { color: #fff; }
     .workspace { display: grid; width: 100%; min-height: calc(100vh - 72px); grid-template-columns: 260px minmax(0, 1fr); }
     .sidebar { padding: 32px 20px; border-right: 1px solid var(--line); background: #fff; }
     .side-caption { margin: 0 12px 14px; color: #9aa9b3; font-size: 12px; font-weight: 800; letter-spacing: .13em; }
@@ -200,6 +217,8 @@
     .table-tools { display: flex; align-items: center; gap: 9px; }
     .unit-filter { width: min(320px, 35vw); height: 43px; padding: 0 14px; border: 1px solid #dce6e9; border-radius: 8px; outline: 0; background: #fff; color: var(--ink); font-size: 14px; }
     .unit-filter:focus { border-color: var(--teal); }
+    .test-unit-filter { display: inline-flex; align-items: center; gap: 7px; color: #425968; font-size: 13px; font-weight: 700; white-space: nowrap; }
+    .test-unit-filter input { width: 16px; height: 16px; margin: 0; accent-color: var(--teal); }
     .table-wrap { overflow-x: auto; }
     .table-wrap.is-sticky-header { max-height: min(70vh, 760px); overflow: auto; }
     table { width: 100%; border-collapse: collapse; white-space: nowrap; }
@@ -209,8 +228,8 @@
     th { padding: 15px 20px; background: #f7fafb; color: #526a78; text-align: left; font-size: 14px; font-weight: 800; }
     .is-sticky-header th { position: sticky; z-index: 2; top: 0; border-bottom: 1px solid var(--line); background: #f7fafb; }
     #staffTable th { vertical-align: top; }
-    .table-column-header { position: relative; display: flex; min-width: 0; align-items: flex-start; justify-content: space-between; gap: 8px; }
-    .table-column-header .sort-button { flex: 1; }
+    .table-column-header { position: relative; display: flex; min-width: 0; align-items: flex-start; justify-content: flex-start; gap: 4px; }
+    .table-column-header .sort-button { flex: 0 1 auto; }
     .column-filter-control { position: relative; flex: 0 0 auto; }
     .column-filter-toggle { display: grid; width: 28px; height: 28px; place-items: center; padding: 0; border: 1px solid transparent; border-radius: 5px; background: transparent; color: #718292; }
     .column-filter-toggle:hover, .column-filter-toggle[aria-expanded="true"], .column-filter-toggle.has-selection { border-color: #c9dfdc; background: #e5f5f3; color: var(--teal-dark); }
@@ -233,9 +252,37 @@
     .person-unit { margin-top: 4px; color: var(--muted); font-size: 14px; }
     .status { display: inline-flex; padding: 6px 10px; border-radius: 999px; background: #eaf6ef; color: #38865b; font-size: 14px; font-weight: 800; }
     .status.inactive { background: #fff0ef; color: #bd5550; }
+    .eligibility-status { display: inline-flex; min-width: 76px; justify-content: center; padding: 6px 10px; border: 1px solid transparent; border-radius: 999px; font-size: 14px; font-weight: 900; }
+    .eligibility-status.is-eligible { border-color: #9bd8b5; background: #dff5e8; color: #176b3a; }
+    .eligibility-status.is-ineligible { border-color: #f0aaaa; background: #ffebeb; color: #a32626; }
     .instructor-year-check { display: inline-grid; min-width: 30px; height: 30px; place-items: center; border-radius: 8px; background: #e2f4eb; color: #197447; font-size: 20px; font-weight: 900; line-height: 1; }
     .instructor-year-check.is-empty { background: transparent; color: #9aa9b3; font-size: 15px; }
+    #instructorTable { width: max-content; min-width: 100%; table-layout: auto; }
     #instructorTable th, #instructorTable td { white-space: nowrap; }
+    #instructorTable th .sort-button { max-width: none; flex-wrap: nowrap; white-space: nowrap; }
+    #instructorTable .instructor-sticky-left { position: sticky; }
+    #instructorTable .instructor-sticky-left { z-index: 3; background: #fff; }
+    #instructorTable thead .instructor-sticky-left { z-index: 5; background: #f7fafb; }
+    #instructorTable tbody tr:hover .instructor-sticky-left { background: #fbfdfd; }
+    .instructor-column-settings { padding: 14px 20px; border-bottom: 1px solid var(--line); background: #fbfcfd; }
+    .instructor-column-options { display: flex; flex-wrap: wrap; gap: 7px 18px; }
+    .instructor-column-option { display: inline-flex; min-height: 32px; align-items: center; gap: 7px; color: #425968; font-size: 13px; }
+    .instructor-column-option input { width: 16px; height: 16px; margin: 0; accent-color: var(--teal); }
+    .evaluation-tabs { display: flex; gap: 5px; margin-bottom: 20px; border-bottom: 1px solid var(--line); }
+    .evaluation-tab { min-height: 44px; padding: 0 17px; border: 0; border-bottom: 3px solid transparent; background: transparent; color: #617582; font-weight: 700; }
+    .evaluation-tab:hover, .evaluation-tab[aria-selected="true"] { border-bottom-color: var(--teal); color: var(--teal-dark); }
+    .evaluation-tools { display: flex; align-items: center; gap: 10px; }
+    .evaluation-year { min-width: 130px; height: 40px; padding: 0 12px; border: 1px solid #dce6e9; border-radius: 8px; background: #fff; color: var(--ink); }
+    .evaluation-table th, .evaluation-table td { vertical-align: middle; }
+    .evaluation-table thead th:first-child { text-align: center; }
+      .evaluation-table tbody tr.evaluation-group-start > td { border-top: 2px solid #8da3aa; }
+    .evaluation-table .evaluation-unit { min-width: 150px; background: #f7fafb; color: var(--ink); font-weight: 800; text-align: center; vertical-align: middle; }
+    .evaluation-table .evaluation-person { min-width: 100px; }
+    .evaluation-table .evaluation-status, .evaluation-table .evaluation-score { text-align: center; }
+    .evaluation-table .evaluation-trainees { min-width: 360px; white-space: normal; line-height: 1.8; }
+    .evaluation-pass { color: #23734c; font-weight: 800; }
+    .evaluation-fail { color: #bd5550; font-weight: 800; }
+    .evaluation-score { color: var(--teal-dark); font-weight: 800; }
     .row-actions { display: flex; gap: 7px; }
     .small-action { padding: 9px 12px; border: 1px solid #dce9e9; border-radius: 7px; background: #fff; color: var(--teal-dark); font-size: 14px; font-weight: 700; }
     .small-action:hover { background: var(--teal-light); }
@@ -248,6 +295,18 @@
     .notice.warning { border-color: #d7a13c; border-left: 5px solid #bd812d; background: #fff5e7; color: #694914; font-weight: 700; }
     .application-notice { display: flex; align-items: flex-start; gap: 12px; padding: 17px; font-size: 14px; }
     .application-notice > i { flex: 0 0 auto; margin-top: 2px; color: #bd812d; font-size: 20px; }
+    .survey-divider { grid-column: 1 / -1; height: 1px; margin: 12px 0 16px; background: var(--line); }
+    .survey-question { min-width: 0; grid-column: 1 / -1; margin: 0 0 24px; padding: 0; border: 0; }
+    .survey-question legend { margin: 0 0 4px; color: #425968; font-size: 14px; font-weight: 800; }
+    .survey-help { margin: 0 0 6px; color: var(--muted); font-size: 13px; line-height: 1.75; white-space: pre-line; }
+    .survey-question .choice-option { min-height: 36px; }
+    .survey-question > .survey-question { margin-top: 22px; }
+    #surveyAvailableDetails, #surveyUnavailableDetails { margin-top: 22px; }
+    .survey-warning { display: flex; align-items: flex-start; gap: 10px; margin: 12px 0 0; }
+    .survey-warning > i { flex: 0 0 auto; margin-top: 2px; color: #a95f12; font-size: 18px; }
+    .survey-warning strong { display: block; margin-bottom: 2px; }
+    .survey-submit-row { grid-column: 1 / -1; display: flex; justify-content: center; margin-top: 18px; }
+    .modal-foot.form-submit-centered { justify-content: center; }
     .annual-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
     .training-entry-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
     .training-entry { display: flex; min-width: 0; min-height: 270px; flex-direction: column; gap: 17px; padding: 22px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
@@ -272,13 +331,22 @@
     .modal-backdrop.is-visible { opacity: 1; }
     .modal-backdrop.is-closing { opacity: 0; pointer-events: none; }
     .modal { display: flex; width: min(100%, 720px); max-height: min(90vh, 850px); flex-direction: column; overflow: hidden; border-radius: 15px; background: #fff; box-shadow: 0 25px 80px rgba(0,0,0,.2); opacity: 0; transform: translateY(-8px) scale(.98); transition: opacity .18s ease, transform .18s ease; }
-    .modal.details-modal { width: min(100%, 960px); }
+    .modal.details-modal { width: 60vw; }
+    .modal.bulk-import-result-modal { width: min(100%, 540px); }
+    .modal-foot.bulk-import-result-actions { justify-content: center; }
     .modal-backdrop.is-visible .modal { opacity: 1; transform: translateY(0) scale(1); }
     .modal-backdrop.is-closing .modal { opacity: 0; transform: translateY(-8px) scale(.98); }
     .modal-head { position: sticky; z-index: 1; top: 0; display: flex; align-items: center; justify-content: space-between; padding: 18px 21px; border-bottom: 1px solid var(--line); background: #fff; }
     .modal-head h2 { margin: 0; font-size: 16px; }
     .close-button { width: 34px; height: 34px; border: 0; border-radius: 50%; background: #f2f6f7; color: #586c77; font-size: 20px; }
     .modal-body { min-height: 0; overflow-y: auto; flex: 1 1 auto; padding: 20px; background: #f4f7f8; }
+    .bulk-import-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .bulk-import-count { padding: 16px 10px; border: 1px solid var(--line); border-radius: 10px; background: #fff; text-align: center; }
+    .bulk-import-count strong { display: block; color: var(--teal-dark); font-size: 28px; line-height: 1.2; }
+    .bulk-import-count.failed strong { color: var(--red); }
+    .bulk-import-count span { display: block; margin-top: 5px; color: var(--muted); font-size: 13px; }
+    .bulk-import-note { margin: 14px 0 0; color: #526a78; font-size: 13px; line-height: 1.7; }
+    .bulk-import-failures { max-height: 180px; overflow-y: auto; margin: 10px 0 0; padding: 12px 12px 12px 32px; border: 1px solid #f0dada; border-radius: 9px; background: #fff; color: #8f3f3f; font-size: 13px; line-height: 1.7; }
     .detail-section { overflow: hidden; border: 1px solid #dce6e8; border-radius: 12px; background: #fff; box-shadow: 0 2px 6px rgba(25, 58, 68, .04); }
     .detail-section + .detail-section { margin-top: 14px; }
     .detail-section h3 { margin: 0; padding: 12px 16px; border-bottom: 1px solid #dce9e9; background: #eaf4f3; color: #155c60; font-size: 15px; font-weight: 800; }
@@ -298,31 +366,43 @@
     .personal-profile .detail-label { font-size: 15px; }
     .personal-profile .detail-value { font-size: 18px; }
     .detail-value-text { min-width: 0; overflow-wrap: anywhere; }
+    .detail-value-actions { display: flex; flex: 0 0 auto; align-items: center; gap: 6px; }
+    .identity-field-control { display: flex; min-width: 0; align-items: center; gap: 8px; }
+    .identity-field-control input { flex: 1 1 auto; width: 0 !important; min-width: 0; }
+    .identity-visibility-button { display: grid; width: 32px; height: 32px; place-items: center; border: 1px solid #c9dfdc; border-radius: 7px; background: #fff; color: #155c60; }
+    .identity-visibility-button:hover { background: #eaf4f3; }
     .detail-edit-button { flex: 0 0 auto; padding: 5px 8px; border: 1px solid #c9dfdc; border-radius: 7px; background: #fff; color: #155c60; font-size: 12px; font-weight: 700; }
     .detail-edit-button:hover { background: #eaf4f3; }
-    .history-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); gap: 14px; padding: 14px; }
+    .history-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 8.5fr); align-items: start; gap: 14px; padding: 14px; }
     .history-panel { min-width: 0; overflow: hidden; border: 1px solid #e5ecee; border-radius: 8px; background: #fbfcfd; }
     .history-panel:first-child .history-table { min-width: 0; }
-    .history-panel h4 { margin: 0; padding: 11px 12px; border-bottom: 1px solid #e5ecee; color: #155c60; font-size: 14px; }
+    .history-panel h4 { margin: 0; padding: 11px 12px; border-bottom: 1px solid #e5ecee; color: #155c60; font-size: 15px; }
     .history-table-wrap { overflow-x: auto; }
     .history-table { width: 100%; min-width: 360px; border-collapse: collapse; white-space: normal; }
-    .history-table th, .history-table td { padding: 9px 10px; border-top: 1px solid #edf2f4; color: #425968; text-align: left; font-size: 12px; line-height: 1.5; }
+    .history-table th, .history-table td { padding: 9px 10px; border-top: 1px solid #edf2f4; color: #425968; text-align: left; font-size: 13px; line-height: 1.5; }
     .history-table th.numeric-column, .history-table td.numeric-column { text-align: center; }
     .history-table th { border-top: 0; background: #f7fafb; color: #526a78; font-weight: 800; }
-    .history-empty, .history-error { margin: 0; padding: 14px; color: var(--muted); font-size: 13px; }
+    .history-table .sort-button { min-height: 24px; gap: 5px; font-size: inherit; font-weight: inherit; }
+    .history-edit-value { padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: inherit; text-decoration: underline; text-decoration-color: #9abbb8; text-underline-offset: 3px; }
+    .history-edit-value:hover, .history-edit-value:focus-visible { color: var(--teal-dark); }
+    .history-add-button { margin: 10px 12px 12px; }
+    .history-empty, .history-error { margin: 0; padding: 14px; color: var(--muted); font-size: 14px; }
     .history-error { color: var(--red); }
     .history-editor { display: grid; gap: 16px; }
     .history-editor-section { padding: 15px; border: 1px solid #dce6e8; border-radius: 10px; background: #fff; }
     .history-editor-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
     .history-editor-head h3 { margin: 0; color: var(--teal-dark); font-size: 15px; }
     .history-record-list { display: grid; gap: 10px; }
+    .history-editor-add { margin-top: 12px; }
     .history-edit-row { position: relative; padding: 14px; border: 1px solid #e5ecee; border-radius: 8px; background: #fbfcfd; transition: background-color .15s ease, border-color .15s ease, box-shadow .15s ease; }
-    .history-edit-row.assistant-record { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 10px; }
+    .history-edit-row.assistant-record { display: grid; grid-template-columns: minmax(0, 1fr); align-items: end; gap: 10px; }
     .history-edit-row.trainee-record { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
     .history-edit-row .field { margin: 5px 0 9px; }
     .history-edit-row.assistant-record .field { margin-bottom: 0; }
     .history-edit-row .field label { display: grid; gap: 7px; }
     .history-edit-row .field input { height: 40px; }
+    .history-edit-row .history-checkbox-field label { display: flex; min-height: 40px; align-items: center; gap: 10px; }
+    .history-edit-row .history-checkbox-field input { width: 24px; height: 24px; margin: 0; accent-color: var(--teal); }
     .history-record-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .history-edit-row.trainee-record .history-record-actions { grid-column: 1 / -1; }
     .history-record-drag { padding: 8px 10px; border: 1px solid #dce4e7; border-radius: 7px; background: #fff; color: #52636b; cursor: grab; }
@@ -332,7 +412,7 @@
     .history-record-remove:hover { background: #fff5f4; }
     .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
     .form-grid .field { margin: 9px 0; }
-    .form-grid .field input, .form-grid .field select { height: 43px; }
+    .form-grid .field input:not([type="radio"]), .form-grid .field select { height: 43px; }
     .modal-foot { display: flex; justify-content: flex-end; gap: 9px; padding: 15px 20px; border-top: 1px solid var(--line); }
     .danger-text { color: var(--red); }
     .toast { position: fixed; z-index: 30; right: 22px; bottom: 22px; max-width: min(440px, calc(100vw - 44px)); padding: 13px 17px; border-radius: 10px; background: #173a42; color: #fff; box-shadow: var(--shadow); font-size: 12px; }
@@ -369,9 +449,12 @@
       .table-tools { width: 100%; }
       .unit-filter { width: 100%; }
       .annual-grid, .detail-grid, .form-grid { grid-template-columns: 1fr; }
+      .bulk-import-summary { grid-template-columns: 1fr; }
       .training-entry-grid { grid-template-columns: 1fr; }
       .history-grid { grid-template-columns: 1fr; padding: 10px; }
       .history-edit-row.trainee-record { grid-template-columns: 1fr; }
+      .instructor-column-settings { padding: 12px; }
+      .modal.details-modal { width: min(100%, 960px); }
       .modal-backdrop { padding: 10px; }
       .modal-body { padding: 12px; }
       .detail-grid { gap: 8px; padding: 10px; }
@@ -391,21 +474,20 @@
       <div class="intro-copy">
         <div class="intro-eyebrow">STAFF INFORMATION SYSTEM</div>
         <h1>卡介苗工作人員<br>資訊管理系統</h1>
-        <p>提供工作人員資格資料、訓練紀錄與人員清冊查詢，依使用者權限呈現可存取的資料。</p>
       </div>
       <div class="intro-foot">新北市政府衛生局｜卡介苗業務管理</div>
     </section>
     <section class="login-side">
       <form id="loginForm" class="login-card">
         <h2>登入系統</h2>
-        <p class="subtext">請輸入已登錄的姓名與出生日期以驗證身分。</p>
+        <p class="subtext">請輸入已登錄的姓名與身分證字號以驗證身分。</p>
         <div class="field">
           <label for="loginName">姓名</label>
           <input id="loginName" name="name" type="text" autocomplete="name" placeholder="請輸入姓名" required>
         </div>
         <div class="field">
-          <label for="loginBirthday">出生日期</label>
-          <input id="loginBirthday" name="birthday" type="date" autocomplete="bday" required>
+          <label for="loginIdentityNumber">身分證字號</label>
+          <input id="loginIdentityNumber" name="identityNumber" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="10" placeholder="請輸入身分證字號" required>
         </div>
         <button id="loginButton" class="primary-button login-submit" type="submit">登入</button>
         <div class="field tester-login-field">
@@ -414,7 +496,6 @@
         </div>
         <button id="testerLoginButton" class="outline-button tester-login-button" type="button"><i class="fa-solid fa-user-shield" aria-hidden="true"></i> Super Admin 登入</button>
         <p id="loginMessage" class="login-message" role="status" aria-live="polite"></p>
-        <div class="login-note">登入後可查詢個人資料。管理者可依權限查看人員清冊；一般人員可瀏覽同服務單位名冊，身分證號僅本人可查看。</div>
       </form>
     </section>
   </main>
@@ -439,7 +520,9 @@
           <button class="nav-button active" type="button" data-view="overview"><span class="nav-icon" aria-hidden="true"><i class="fa-solid fa-address-book"></i></span>名冊瀏覽維護</button>
           <button id="trainingRegistrationNav" class="nav-button hidden" type="button" data-view="trainingRegistration"><span class="nav-icon" aria-hidden="true"><i class="fa-solid fa-clipboard-list"></i></span>報名年度訓練</button>
           <button id="instructorManagementNav" class="nav-button hidden" type="button" data-view="instructors"><span class="nav-icon" aria-hidden="true"><i class="fa-solid fa-chalkboard-user"></i></span>師資人員管理</button>
+          <button id="assistedTrainingSurveyNav" class="nav-button hidden" type="button" data-view="assistedTrainingSurvey"><span class="nav-icon" aria-hidden="true"><i class="fa-solid fa-clipboard-question"></i></span>協助初訓調查</button>
           <button class="nav-button" type="button" data-view="annual"><span class="nav-icon" aria-hidden="true"><i class="fa-solid fa-award"></i></span>年度訓練成績</button>
+          <button id="healthCenterEvaluationNav" class="nav-button hidden" type="button" data-view="healthCenterEvaluation"><span class="nav-icon" aria-hidden="true"><i class="fa-solid fa-house-medical"></i></span>衛生所考評</button>
         </nav>
         <div class="side-help">
           <strong>訓練資料說明</strong>
@@ -458,26 +541,29 @@
 
         <section id="trainingRegistrationView" class="app-view hidden">
           <div class="page-heading">
-            <div><div class="eyebrow">ANNUAL TRAINING</div><h1>報名年度訓練</h1><p>依個人建議參訓項目查看本年度報名建議。</p></div>
+            <div><div class="eyebrow">ANNUAL TRAINING</div><h1>報名年度訓練</h1></div>
           </div>
+          <div id="trainingRegistrationAvailability" class="notice application-notice" role="status" aria-live="polite"></div>
+          <div id="trainingRegistrationReview" class="notice application-notice hidden" role="status" aria-live="polite"></div>
+          <div class="notice application-notice" role="note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><div>本次僅調查下列 3 項類型：技術評價、種子師資、師資統合；初訓會另外函文通知。</div></div>
           <div id="trainingRegistrationGrid" class="training-entry-grid">
             <article class="training-entry" data-training-key="技術評價">
               <div class="training-entry-head"><span class="training-entry-icon" aria-hidden="true"><i class="fa-solid fa-chart-column"></i></span><span class="training-status">載入中</span></div>
               <h2>技術評價</h2>
-              <p class="training-entry-description">正在讀取個人參訓建議。</p>
-              <button class="outline-button training-entry-button" type="button" disabled>報名表單建置中</button>
+              <p class="training-entry-description">適用對象：初訓練合格且近 2 年以上有執行相關業務者（每 6 年需進行 1 次）</p>
+              <button class="outline-button training-entry-button" type="button" data-training-action="skill-evaluation" disabled>報名本項訓練</button>
             </article>
             <article class="training-entry" data-training-key="種子師資">
               <div class="training-entry-head"><span class="training-entry-icon" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></span><span class="training-status">載入中</span></div>
               <h2>種子師資</h2>
-              <p class="training-entry-description">正在讀取個人參訓建議。</p>
-              <button class="outline-button training-entry-button" type="button" disabled>報名表單建置中</button>
+              <p class="training-entry-description">適用對象：取得初訓練合格證書、執行相關業務超過 3 年，且經衛生局推薦具有教學才能及熱忱者</p>
+              <button class="outline-button training-entry-button" type="button" data-training-action="seed-instructor" disabled>報名本項訓練</button>
             </article>
             <article class="training-entry" data-training-key="師資統合">
               <div class="training-entry-head"><span class="training-entry-icon" aria-hidden="true"><i class="fa-solid fa-globe"></i></span><span class="training-status">載入中</span></div>
               <h2>師資統合</h2>
-              <p class="training-entry-description">正在讀取個人參訓建議。</p>
-              <button class="outline-button training-entry-button" type="button" disabled>報名表單建置中</button>
+              <p class="training-entry-description">適用對象：種子師資訓練合格，且每 3 年內至少 1 次協助衛生局辦理初訓練者（每 4 年需進行 1 次）</p>
+              <button class="outline-button training-entry-button" type="button" data-training-action="master-instructor" disabled>報名本項訓練</button>
             </article>
           </div>
         </section>
@@ -487,6 +573,8 @@
             <div><div class="eyebrow">STAFF DIRECTORY</div><h1>名冊瀏覽維護</h1></div>
             <div class="heading-actions">
               <button id="addStaffButton" class="primary-button" type="button"><i class="fa-solid fa-user-plus" aria-hidden="true"></i> 新增工作人員申請</button>
+              <button id="bulkUpdateButton" class="outline-button hidden" type="button"><i class="fa-solid fa-file-import" aria-hidden="true"></i> 批次更新名冊</button>
+              <input id="bulkUpdateExcelFile" class="hidden" type="file" accept=".xlsx,.xls,.csv" aria-label="選取名冊批次更新 Excel 檔案">
               <button id="exportButton" class="outline-button" type="button"><i class="fa-solid fa-file-export" aria-hidden="true"></i> 匯出 Excel</button>
             </div>
           </div>
@@ -504,7 +592,7 @@
           <section class="panel">
             <div class="panel-head">
               <div><h2>工作人員資料清冊</h2><p id="directoryFilterStatus" aria-live="polite">點擊上方圖卡篩選符合條件的人員。</p></div>
-              <div class="table-tools"><select id="directoryUnitFilter" class="unit-filter" aria-label="依服務單位篩選"><option value="">全部服務單位</option></select></div>
+              <div class="table-tools"><select id="directoryUnitFilter" class="unit-filter" aria-label="依服務單位篩選"><option value="">全部服務單位</option></select><label id="directoryTestUnitFilterControl" class="test-unit-filter hidden"><input id="directoryExcludeTestUnit" type="checkbox">排除測試單位</label></div>
             </div>
             <div class="table-wrap is-sticky-header">
               <table id="staffTable">
@@ -518,11 +606,13 @@
         <section id="instructorsView" class="app-view hidden">
           <div class="page-heading">
             <div><div class="eyebrow">INSTRUCTOR MANAGEMENT</div><h1>師資人員管理</h1><p>檢視在職且符合師資資格的人員及歷年協助局端初訓紀錄。</p></div>
+            <div class="heading-actions"><button id="instructorExportButton" class="outline-button" type="button"><i class="fa-solid fa-file-export" aria-hidden="true"></i> 匯出 Excel</button></div>
           </div>
           <section class="panel">
             <div class="panel-head">
-              <div><h2>在職師資</h2><p id="instructorManagementStatus" aria-live="polite">載入中…</p></div>
+              <label id="instructorTestUnitFilterControl" class="test-unit-filter hidden"><input id="instructorExcludeTestUnit" type="checkbox">排除測試單位</label>
             </div>
+            <section id="instructorColumnSettings" class="instructor-column-settings"></section>
             <div class="table-wrap is-sticky-header">
               <table id="instructorTable">
                 <thead id="instructorTableHead"></thead>
@@ -532,10 +622,39 @@
           </section>
         </section>
 
+        <section id="assistedTrainingSurveyView" class="app-view hidden">
+          <div class="page-heading">
+            <div><div class="eyebrow">INITIAL TRAINING SURVEY</div><h1>協助初訓調查</h1><p>確認本年度初訓協助與出席安排。</p></div>
+          </div>
+          <div id="assistedTrainingSurveyContent"><div class="panel empty-state">正在載入調查資料…</div></div>
+        </section>
+
+        <section id="healthCenterEvaluationView" class="app-view hidden">
+          <div class="page-heading">
+            <div><div class="eyebrow">HEALTH CENTER EVALUATION</div><h1>衛生所考評</h1><p>依服務單位彙整年度訓練與指導初訓學員紀錄。</p></div>
+            <div class="heading-actions"><button id="healthCenterEvaluationExport" class="outline-button" type="button"><i class="fa-solid fa-file-export" aria-hidden="true"></i> 匯出 Excel</button></div>
+          </div>
+          <div class="evaluation-tabs" role="tablist" aria-label="衛生所考評統計類別">
+            <button id="annualEvaluationTab" class="evaluation-tab" type="button" role="tab" aria-selected="true" aria-controls="annualEvaluationPanel" data-evaluation-tab="annual">年度參訓統計</button>
+            <button id="mentorshipEvaluationTab" class="evaluation-tab" type="button" role="tab" aria-selected="false" aria-controls="mentorshipEvaluationPanel" data-evaluation-tab="mentorship">指導初訓統計</button>
+          </div>
+          <section id="annualEvaluationPanel" role="tabpanel" aria-labelledby="annualEvaluationTab">
+            <div class="panel">
+              <div class="panel-head"><div><h2>衛生所年度參訓統計</h2><p id="annualEvaluationStatus" aria-live="polite">載入中…</p></div></div>
+              <div class="table-wrap is-sticky-header"><table class="evaluation-table"><thead id="annualEvaluationHead"></thead><tbody id="annualEvaluationBody"></tbody></table></div>
+            </div>
+          </section>
+          <section id="mentorshipEvaluationPanel" class="hidden" role="tabpanel" aria-labelledby="mentorshipEvaluationTab">
+            <div class="panel">
+              <div class="panel-head"><div><h2>衛生所指導初訓統計</h2><p id="mentorshipEvaluationStatus" aria-live="polite">依所選年度整理歷年指導紀錄。</p></div><div class="evaluation-tools"><label class="field-label" for="mentorshipEvaluationYear">年度</label><select id="mentorshipEvaluationYear" class="evaluation-year" aria-label="選擇指導初訓年度"></select></div></div>
+              <div class="table-wrap is-sticky-header"><table class="evaluation-table"><thead id="mentorshipEvaluationHead"></thead><tbody id="mentorshipEvaluationBody"></tbody></table></div>
+            </div>
+          </section>
+        </section>
+
         <section id="annualView" class="app-view hidden">
           <div class="page-heading">
             <div><div class="eyebrow">TRAINING RESULTS</div><h1>年度訓練成績</h1><p>查看登入者的年度參訓成績與合格紀錄。</p></div>
-            <div class="heading-actions"><button id="annualRefreshButton" class="outline-button" type="button"><i class="fa-solid fa-rotate" aria-hidden="true"></i> 重新查詢</button></div>
           </div>
           <div id="annualContent" class="annual-grid"><div class="panel empty-state">選取「年度訓練成績」以載入資料。</div></div>
         </section>
@@ -547,7 +666,7 @@
   <div id="modalRoot"></div>
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
   <script>
     (() => {
       'use strict';
@@ -557,14 +676,29 @@
         profile: null,
         staff: [],
         directoryLoaded: false,
+        directoryError: '',
         directoryFilter: '',
+        excludeTestUnit: false,
         columnFilters: {},
         annualResults: null,
         annualResultsLoaded: false,
+        trainingRegistrationProfile: null,
+        trainingRegistrationProfilePromise: null,
+        canAccessAssistedTrainingSurvey: false,
+        assistedTrainingSurveyProfile: null,
+        assistedTrainingSurveyProfilePromise: null,
+        mentorshipEvaluationYear: '',
+        historyRecordSequence: 0,
+        historyTableSort: {
+          assistant: { key: 'year', direction: -1 },
+          trainee: { key: 'year', direction: -1 }
+        },
         tableSort: {
           overview: { key: '', direction: 1 },
           instructors: { key: '姓名', direction: 1 }
         },
+        instructorColumnOrder: null,
+        instructorKnownYears: null,
         currentView: 'overview',
         toastTimer: null
       };
@@ -574,7 +708,24 @@
       const escapeHtml = (value) => String(value == null ? '' : value)
         .replace(/[&<>"']/g, char => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[char]));
       const text = value => String(value == null || value === '' ? '—' : value);
-      const isAdmin = () => Boolean(state.profile && (state.profile.canViewAll || state.profile.role === 'admin'));
+      const maskIdentityForDisplay = value => {
+        const identityNumber = String(value || '').trim();
+        if (!identityNumber) return '';
+        if (identityNumber.length < 5) return '*'.repeat(identityNumber.length);
+        return `${identityNumber.slice(0, 3)}*****${identityNumber.slice(-2)}`;
+      };
+      const setIdentityVisibility = (button, visible) => {
+        const valueElement = button.closest('[data-identity-container]').querySelector('[data-identity-value]');
+        const identityNumber = button.dataset.identityFull;
+        const displayValue = visible ? identityNumber : maskIdentityForDisplay(identityNumber);
+        if ('value' in valueElement) valueElement.value = displayValue;
+        else valueElement.textContent = displayValue;
+        button.setAttribute('aria-pressed', String(visible));
+        button.setAttribute('aria-label', visible ? '放開以隱藏身分證字號' : '按住以顯示完整身分證字號');
+        button.title = visible ? '放開以隱藏身分證字號' : '按住以顯示完整身分證字號';
+        button.innerHTML = `<i class="fa-solid fa-eye${visible ? '-slash' : ''}" aria-hidden="true"></i>`;
+      };
+      const isSuperAdmin = () => Boolean(state.profile && state.profile.isSuperAdmin);
 
       function notify(message, isError = false) {
         const toast = $('#toast');
@@ -585,19 +736,55 @@
         state.toastTimer = setTimeout(() => toast.classList.add('hidden'), 4200);
       }
 
-      function setLoginBusy(busy) {
+      function setLoginBusy(busy, statusMessage = '正在驗證身分，請稍候。') {
         const button = $('#loginButton');
         button.disabled = busy;
-        button.textContent = busy ? '驗證中…' : '登入';
+        button.textContent = busy ? '載入中…' : '登入';
         const testerButton = $('#testerLoginButton');
         testerButton.disabled = busy;
-        testerButton.innerHTML = busy ? '驗證中…' : '<i class="fa-solid fa-user-shield" aria-hidden="true"></i> Super Admin 登入';
-        $('#loginMessage').textContent = busy ? '正在驗證資料，請稍候。' : '';
+        testerButton.innerHTML = busy ? '載入中…' : '<i class="fa-solid fa-user-shield" aria-hidden="true"></i> Super Admin 登入';
+        $('#loginMessage').textContent = busy ? statusMessage : '';
+      }
+
+      function callServerMethod(methodName, ...args) {
+        return new Promise((resolve, reject) => {
+          const runner = google.script.run.withSuccessHandler(resolve).withFailureHandler(reject);
+          runner[methodName](...args);
+        });
+      }
+
+      function enterAppAfterPreload(profile, name, birthday) {
+        setLoginBusy(true, '驗證成功，正在載入資料…');
+        const testToken = profile.testToken || '';
+        const requests = [
+          callServerMethod('getUnitStaffList', name, birthday, testToken),
+          callServerMethod('searchAnnualResults', name, birthday),
+          callServerMethod('getAssistedTrainingSurveyProfile', name, birthday, testToken),
+          callServerMethod('getOwnTrainingRegistrationProfile', name, birthday, testToken)
+        ];
+        Promise.allSettled(requests).then(([directoryResult, annualResult, surveyResult, registrationResult]) => {
+          const directory = directoryResult.status === 'fulfilled'
+            ? directoryResult.value
+            : { error: directoryResult.reason && directoryResult.reason.message || '清冊載入失敗。' };
+          const annualResults = annualResult.status === 'fulfilled'
+            ? annualResult.value
+            : { error: `成績載入失敗：${annualResult.reason && annualResult.reason.message || annualResult.reason}` };
+          const surveyProfile = surveyResult.status === 'fulfilled'
+            ? surveyResult.value
+            : null;
+          const trainingRegistrationProfile = registrationResult.status === 'fulfilled' &&
+            registrationResult.value && !registrationResult.value.error
+            ? registrationResult.value
+            : null;
+          setLoginBusy(false);
+          enterApp(profile, name, birthday, { directory, annualResults, surveyProfile, trainingRegistrationProfile });
+        });
       }
 
       function setView(view) {
-        if (view === 'instructors' && !isAdmin()) return;
-        if (view === 'trainingRegistration' && isAdmin() && !state.profile.isTester) return;
+        if (view === 'instructors' && !isSuperAdmin()) return;
+        if (view === 'assistedTrainingSurvey' && !isSuperAdmin() && !state.canAccessAssistedTrainingSurvey) return;
+        if (view === 'healthCenterEvaluation' && !isSuperAdmin()) return;
         state.currentView = view;
         document.querySelectorAll('.app-view').forEach(section => section.classList.add('hidden'));
         const section = $(`#${view}View`);
@@ -608,82 +795,151 @@
         if (view === 'personal') renderPersonalProfile();
         if (view === 'trainingRegistration') renderTrainingRegistration();
         if (view === 'instructors') renderInstructorManagement();
+        if (view === 'assistedTrainingSurvey') renderAssistedTrainingSurvey();
+        if (view === 'healthCenterEvaluation') renderHealthCenterEvaluation();
         if (view === 'annual') loadAnnualResults();
       }
 
-      function enterApp(profile, name, birthday) {
+      function enterApp(profile, name, birthday, initialData = {}) {
         state.profile = profile;
         state.directoryFilter = '';
         state.columnFilters = {};
-        state.directoryLoaded = false;
+        state.directoryLoaded = true;
+        state.directoryError = initialData.directory && initialData.directory.error || '';
+        state.staff = Array.isArray(initialData.directory && initialData.directory.list)
+          ? initialData.directory.list.map(normalizeRow)
+          : [];
+        state.assistedTrainingSurveyProfile = initialData.surveyProfile && initialData.surveyProfile.eligible
+          ? initialData.surveyProfile
+          : null;
+        state.assistedTrainingSurveyProfilePromise = null;
         state.user = { name, birthday, unit: profile.unit || '' };
-        state.annualResults = null;
-        state.annualResultsLoaded = false;
+        const ownStaffRow = state.staff.find(row =>
+          String(row['姓名'] || '').trim() === name && String(row['生日'] || '').trim() === birthday
+        );
+        state.canAccessAssistedTrainingSurvey = Boolean(
+          isSuperAdmin() ||
+          state.assistedTrainingSurveyProfile ||
+          (ownStaffRow && isActiveStaff(ownStaffRow) && String(ownStaffRow['師資'] || '').trim() === '◯')
+        );
+        state.annualResults = initialData.annualResults;
+        state.annualResultsLoaded = true;
+        state.trainingRegistrationProfile = initialData.trainingRegistrationProfile || null;
+        state.trainingRegistrationProfilePromise = null;
         $('#loginScreen').classList.add('hidden');
         $('#appShell').classList.remove('hidden');
-        $('#roleTag').textContent = profile.isTester ? 'Super Admin' : (isAdmin() ? '管理者' : '一般人員');
+        $('#roleTag').textContent = profile.isTester ? 'Super Admin' : '一般人員';
         $('#userNameLabel').textContent = profile.isTester ? 'Super Admin' : name;
         $('#userUnitLabel').textContent = profile.isTester
           ? `範例資料：${name}`
-          : (state.user.unit || (isAdmin() ? '全部單位' : '服務單位未設定'));
+          : (state.user.unit || (isSuperAdmin() ? '全部單位' : '服務單位未設定'));
         $('#userAvatar').textContent = name.charAt(0) || '用';
-        $('#directoryUnitFilter').classList.toggle('hidden', !isAdmin());
+        if (initialData.directory && initialData.directory.unit) {
+          state.user.unit = initialData.directory.unit === '全部單位' ? profile.unit : initialData.directory.unit;
+        }
+        $('#directoryUnitFilter').classList.toggle('hidden', !isSuperAdmin());
+        $('#directoryTestUnitFilterControl').classList.toggle('hidden', !profile.isTester);
+        $('#instructorTestUnitFilterControl').classList.toggle('hidden', !profile.isTester);
+        $('#bulkUpdateButton').classList.toggle('hidden', !isSuperAdmin());
         $('#exportButton').classList.remove('hidden');
-        $('#addStaffButton').classList.toggle('hidden', !isAdmin());
-        $('#personalProfileNav').classList.toggle('hidden', isAdmin() && !profile.isTester);
-        $('#trainingRegistrationNav').classList.toggle('hidden', isAdmin() && !profile.isTester);
-        $('#instructorManagementNav').classList.toggle('hidden', !isAdmin());
-        setView(isAdmin() ? 'overview' : 'personal');
-        loadDirectory();
+        $('#personalProfileNav').classList.remove('hidden');
+        $('#trainingRegistrationNav').classList.remove('hidden');
+        $('#instructorManagementNav').classList.toggle('hidden', !isSuperAdmin());
+        $('#assistedTrainingSurveyNav').classList.toggle('hidden', !isSuperAdmin() && !state.canAccessAssistedTrainingSurvey);
+        $('#healthCenterEvaluationNav').classList.toggle('hidden', !isSuperAdmin());
+        $('#userUnitLabel').textContent = profile.isTester
+          ? `範例資料：${name}`
+          : (state.user.unit || (isSuperAdmin() ? '全部單位' : '服務單位未設定'));
+        if (initialData.directory && !initialData.directory.error) renderDirectory();
+        else renderDirectoryError(initialData.directory && initialData.directory.error || '清冊載入失敗。');
+        setView(isSuperAdmin() ? 'overview' : 'personal');
+      }
+
+      function showTesterStaffPicker(password, candidates) {
+        const options = candidates.map(candidate => {
+          const label = candidate.unit ? `${candidate.name}｜${candidate.unit}` : candidate.name;
+          return `<option value="${escapeHtml(candidate.rowNumber)}">${escapeHtml(label)}</option>`;
+        }).join('');
+        const content = `<form id="testerStaffPickerForm"><div class="field"><label for="testerStaffPicker">選擇測試人員</label><select id="testerStaffPicker" required><option value="">請選擇人員</option>${options}</select></div></form>`;
+        const footer = '<button class="outline-button" type="button" data-dismiss="true">取消</button><button id="confirmTesterStaffButton" class="primary-button" type="button">使用此人員登入</button>';
+        openModal('選擇 Super Admin 測試資料', content, footer, false, 'registration-modal');
+        const form = $('#testerStaffPickerForm');
+        $('#confirmTesterStaffButton').addEventListener('click', () => {
+          if (!form.reportValidity()) return;
+          const selectedRowNumber = Number($('#testerStaffPicker', form).value);
+          closeModal();
+          setLoginBusy(true, '正在載入所選人員資料…');
+          google.script.run
+            .withSuccessHandler(profile => {
+              if (!profile || profile.error) {
+                setLoginBusy(false);
+                const messages = {
+                  INVALID_TESTER_PASSWORD: 'Super Admin 密碼錯誤。',
+                  NO_TEST_STAFF: '目前沒有服務單位為「測試單位」的工作人員。',
+                  TEST_STAFF_NOT_FOUND: '所選工作人員資料已變更，請重新選擇。',
+                  SHEET_NOT_FOUND: '系統資料表或必要欄位不存在，請聯絡系統管理人員。'
+                };
+                $('#loginMessage').textContent = messages[profile && profile.error] || 'Super Admin 登入失敗。';
+                return;
+              }
+              $('#testerPassword').value = '';
+              enterAppAfterPreload(profile, profile.name, profile.birthday);
+            })
+            .withFailureHandler(error => {
+              setLoginBusy(false);
+              $('#loginMessage').textContent = `登入發生錯誤：${error && error.message ? error.message : error}`;
+            })
+            .getTesterLoginProfile(password, selectedRowNumber);
+        });
       }
 
       function loginAsTester(password) {
         $('#loginMessage').textContent = '';
-        setLoginBusy(true);
+        setLoginBusy(true, '正在驗證密碼並載入可選人員…');
         google.script.run
-          .withSuccessHandler(profile => {
+          .withSuccessHandler(result => {
             setLoginBusy(false);
-            if (!profile || profile.error) {
+            if (!result || result.error) {
               const messages = {
                 INVALID_TESTER_PASSWORD: 'Super Admin 密碼錯誤。',
-                NO_TEST_STAFF: '目前沒有歷年指導紀錄可供測試的工作人員。',
+                NO_TEST_STAFF: '目前沒有服務單位為「測試單位」的工作人員。',
                 SHEET_NOT_FOUND: '系統資料表或必要欄位不存在，請聯絡系統管理人員。'
               };
-              $('#loginMessage').textContent = messages[profile && profile.error] || 'Super Admin 登入失敗。';
+              $('#loginMessage').textContent = messages[result && result.error] || 'Super Admin 登入失敗。';
               return;
             }
-            $('#testerPassword').value = '';
-            enterApp(profile, profile.name, profile.birthday);
+            showTesterStaffPicker(password, result.candidates || []);
           })
           .withFailureHandler(error => {
             setLoginBusy(false);
             $('#loginMessage').textContent = `登入發生錯誤：${error && error.message ? error.message : error}`;
           })
-          .getTesterLoginProfile(password);
+          .getTesterLoginCandidates(password);
       }
 
-      function login(name, birthday) {
+      function login(name, identityNumber) {
         $('#loginMessage').textContent = '';
         setLoginBusy(true);
         google.script.run
           .withSuccessHandler(profile => {
-            setLoginBusy(false);
             if (!profile || profile.error) {
+              setLoginBusy(false);
               const messages = {
-                NOT_FOUND: '查無此人，請確認姓名與出生日期。',
+                NOT_FOUND: '查無符合的資料，請確認姓名與身分證字號。',
                 ACCOUNT_DISABLED: '此帳號目前未啟用，請聯絡系統管理人員。',
-                SHEET_NOT_FOUND: '系統資料表不存在，請聯絡系統管理人員。'
+                SHEET_NOT_FOUND: '系統資料表不存在，請聯絡系統管理人員。',
+                IDENTITY_FIELD_NOT_FOUND: '清冊缺少身分證字號欄位，請聯絡系統管理人員。'
               };
-              $('#loginMessage').textContent = messages[profile && profile.error] || '身分驗證失敗，請確認輸入資料。';
+              $('#loginMessage').textContent = messages[profile && profile.error] || '身分驗證失敗，請確認姓名與身分證字號。';
               return;
             }
-            enterApp(profile, name, birthday);
+            enterAppAfterPreload(profile, name, profile.birthday);
           })
           .withFailureHandler(error => {
             setLoginBusy(false);
             $('#loginMessage').textContent = `登入發生錯誤：${error && error.message ? error.message : error}`;
           })
-          .getUserAccessProfile(name, birthday);
+          .getUserAccessProfileByIdentity(name, identityNumber);
       }
 
       function normalizeRow(row) {
@@ -746,7 +1002,7 @@
         updateSortIndicators('overview');
       }
 
-      function loadDirectory() {
+      function loadDirectory(onComplete) {
         const columns = getDirectoryColumns();
         renderStaffTableHead(columns);
         $('#staffTableBody').innerHTML = `<tr><td colspan="${columns.length}" class="loading-line">正在載入資料…</td></tr>`;
@@ -755,24 +1011,36 @@
             if (!response || response.error) {
               state.staff = [];
               state.directoryLoaded = true;
+              state.directoryError = response && response.error || '清冊載入失敗。';
+              updateAssistedTrainingSurveyAccess();
               renderDirectoryError(response && response.error);
+              if (state.currentView === 'personal') renderPersonalProfile();
               if (state.currentView === 'trainingRegistration') renderTrainingRegistration();
+              if (onComplete) onComplete(state.directoryError);
               return;
             }
             state.staff = Array.isArray(response.list) ? response.list.map(normalizeRow) : [];
             state.directoryLoaded = true;
+            state.directoryError = '';
+            updateAssistedTrainingSurveyAccess();
+            preloadTrainingRegistrationProfile();
             if (response.unit) state.user.unit = response.unit === '全部單位' ? state.profile.unit : response.unit;
             $('#userUnitLabel').textContent = state.profile.isTester
               ? `範例資料：${state.user.name}`
-              : (isAdmin() ? state.profile.unit || '全部單位' : state.user.unit || '服務單位未設定');
+              : (isSuperAdmin() ? state.profile.unit || '全部單位' : state.user.unit || '服務單位未設定');
             renderDirectory();
             if (state.currentView === 'trainingRegistration') renderTrainingRegistration();
+            if (onComplete) onComplete('');
           })
           .withFailureHandler(error => {
             state.staff = [];
             state.directoryLoaded = true;
+            state.directoryError = error && error.message ? error.message : String(error || '清冊載入失敗。');
+            updateAssistedTrainingSurveyAccess();
             renderDirectoryError(error && error.message ? error.message : error);
+            if (state.currentView === 'personal') renderPersonalProfile();
             if (state.currentView === 'trainingRegistration') renderTrainingRegistration();
+            if (onComplete) onComplete(state.directoryError);
           })
           .getUnitStaffList(state.user.name, state.user.birthday, state.profile.testToken || '');
       }
@@ -795,6 +1063,22 @@
         return row['目前是否執行業務'] === '是';
       }
 
+      function getNextMasterEligibility(row) {
+        if (String(row['師資'] || '').trim() !== '◯') return null;
+        return String(row['參加下屆師統資格'] || '').trim() === '◯';
+      }
+
+      function updateAssistedTrainingSurveyAccess() {
+        const ownRow = state.staff.find(row =>
+          String(row['姓名'] || '').trim() === state.user.name &&
+          String(row['生日'] || '').trim() === state.user.birthday
+        );
+        state.canAccessAssistedTrainingSurvey = Boolean(
+          isSuperAdmin() || (ownRow && isActiveStaff(ownRow) && String(ownRow['師資'] || '').trim() === '◯')
+        );
+        $('#assistedTrainingSurveyNav').classList.toggle('hidden', !isSuperAdmin() && !state.canAccessAssistedTrainingSurvey);
+      }
+
       function matchesStatFilter(row, filter = state.directoryFilter) {
         if (!isActiveStaff(row)) return false;
         if (filter === 'instructors') {
@@ -807,7 +1091,7 @@
       }
 
       function renderDirectory() {
-        const activeStaff = state.staff.filter(isActiveStaff);
+        const activeStaff = getVisibleStaffRows().filter(isActiveStaff);
         $('#activeCount').textContent = String(activeStaff.length);
         $('#instructorCount').textContent = String(activeStaff.filter(row => matchesStatFilter(row, 'instructors')).length);
         $('#trainingCount').textContent = String(activeStaff.filter(row => matchesStatFilter(row, 'training')).length);
@@ -823,7 +1107,7 @@
       function updateDirectoryUnitOptions() {
         const select = $('#directoryUnitFilter');
         const selectedUnit = select.value;
-        const units = [...new Set(state.staff.map(row => String(row['服務單位'] || '').trim()).filter(Boolean))]
+        const units = [...new Set(getVisibleStaffRows().map(row => String(row['服務單位'] || '').trim()).filter(Boolean))]
           .sort((left, right) => left.localeCompare(right, 'zh-Hant'));
         select.replaceChildren(new Option('全部服務單位', ''));
         units.forEach(unit => select.add(new Option(unit, unit)));
@@ -835,11 +1119,13 @@
         const filters = [];
         const unit = $('#directoryUnitFilter').value;
         if (unit) filters.push(`服務單位：${unit}`);
+        if (state.excludeTestUnit) filters.push('排除測試單位');
         if (state.directoryFilter) filters.push(labels[state.directoryFilter]);
         if (Object.keys(state.columnFilters).length) filters.push('欄位條件');
+        const rowCount = getDirectoryRows().length;
         $('#directoryFilterStatus').textContent = filters.length
-          ? `篩選中：${filters.join('；')}。`
-          : '選取服務單位或點擊上方圖卡篩選清冊。';
+          ? `篩選中：${filters.join('；')}，共 ${rowCount} 筆。`
+          : `目前清冊共 ${rowCount} 筆；選取服務單位或點擊上方圖卡可篩選。`;
         document.querySelectorAll('[data-stat-filter]').forEach(card => {
           const selected = card.dataset.statFilter === state.directoryFilter;
           card.classList.toggle('is-selected', selected);
@@ -909,11 +1195,17 @@
 
       function getDirectoryRows(excludedColumnKey = '') {
         const selectedUnit = $('#directoryUnitFilter').value;
-        return state.staff.filter(row =>
+        return getVisibleStaffRows().filter(row =>
           (!selectedUnit || String(row['服務單位'] || '').trim() === selectedUnit) &&
           (!state.directoryFilter || matchesStatFilter(row)) &&
           matchesColumnFilters(row, getDirectoryColumns(), excludedColumnKey)
         );
+      }
+
+      function getVisibleStaffRows() {
+        return state.excludeTestUnit
+          ? state.staff.filter(row => String(row['服務單位'] || '').trim() !== '測試單位')
+          : state.staff;
       }
 
       function matchesColumnFilters(row, columns = getDirectoryColumns(), excludedColumnKey = '') {
@@ -1026,6 +1318,12 @@
             if (column.type === 'status') {
               return `<td><span class="status${inactive ? ' inactive' : ''}">${inactive ? '未執行' : '執行中'}</span></td>`;
             }
+            if (column.key === '參加下屆師統資格') {
+              const eligibility = getNextMasterEligibility(row);
+              if (eligibility !== null) {
+                return `<td class="numeric-column"><span class="eligibility-status ${eligibility ? 'is-eligible' : 'is-ineligible'}">${eligibility ? '符合' : '不符合'}</span></td>`;
+              }
+            }
             return `<td${column.numeric ? ' class="numeric-column"' : ''}>${escapeHtml(text(row[column.key]))}</td>`;
           }).join('');
           return `<tr>${cells}</tr>`;
@@ -1033,7 +1331,7 @@
       }
 
       function getInstructorRows() {
-        return state.staff.filter(row => matchesStatFilter(row, 'instructors'));
+        return getVisibleStaffRows().filter(row => matchesStatFilter(row, 'instructors'));
       }
 
       function getAssistantTrainingYears(rows) {
@@ -1051,36 +1349,103 @@
 
       function getInstructorHistory(row) {
         const history = parseMentorshipHistory(row['歷年指導紀錄']);
-        if (history.error) return { error: history.error, years: [] };
-        const years = [...new Set(history.assistantRecords
+        if (history.error) return { error: history.error, years: [], count: 0 };
+        const recordYears = history.assistantRecords
           .map(record => String(record.year == null ? '' : record.year).trim())
-          .filter(year => year && Number.isFinite(Number(year))))]
+          .filter(year => year && Number.isFinite(Number(year)));
+        const years = [...new Set(recordYears)]
           .sort((left, right) => Number(left) - Number(right) || left.localeCompare(right, 'zh-Hant'));
-        return { years };
+        return { years, count: recordYears.length };
       }
 
+      const instructorFieldOptions = [
+        { key: '師資統合獲證年度', label: '師資統合獲證年度', numeric: true },
+        { key: '種子師資獲證年度', label: '種子師資獲證年度', numeric: true },
+        { key: '師資年限', label: '師資年限', numeric: true },
+        { key: '最近一次帶初訓日', label: '最近一次帶初訓日' },
+        { key: '參加下屆師統資格', label: '參加下屆師統資格' },
+        { key: '協助初訓次數', label: '協助初訓次數', numeric: true },
+        { key: '協助初訓年度', label: '協助初訓年度' }
+      ];
+
       function getInstructorColumns(years) {
+        const sortedYears = [...years].sort((left, right) => Number(left) - Number(right) || left.localeCompare(right, 'zh-Hant'));
+        if (!state.instructorColumnOrder) {
+          state.instructorColumnOrder = [
+            '師資年限', '最近一次帶初訓日', '參加下屆師統資格',
+            ...sortedYears.map(year => `assistant-year-${year}`)
+          ];
+          state.instructorKnownYears = new Set(sortedYears);
+        } else {
+          if (!state.instructorKnownYears) state.instructorKnownYears = new Set();
+          sortedYears.forEach(year => {
+            if (!state.instructorKnownYears.has(year)) {
+              state.instructorColumnOrder.push(`assistant-year-${year}`);
+              state.instructorKnownYears.add(year);
+            }
+          });
+        }
+        const availableKeys = new Set([
+          ...instructorFieldOptions.map(option => option.key),
+          ...sortedYears.map(year => `assistant-year-${year}`)
+        ]);
+        const selectedColumns = state.instructorColumnOrder
+          .filter(key => availableKeys.has(key))
+          .map(key => instructorFieldOptions.find(option => option.key === key) ||
+            { key, label: key.slice('assistant-year-'.length), numeric: true, year: key.slice('assistant-year-'.length) });
+        const annualColumns = selectedColumns.filter(column => column.year)
+          .sort((left, right) => Number(left.year) - Number(right.year) || left.year.localeCompare(right.year, 'zh-Hant'));
+        const regularColumns = selectedColumns.filter(column => !column.year);
+        const leftColumns = [
+          { key: '服務單位', label: '服務單位', stickyLeft: 0 },
+          { key: '姓名', label: '姓名', stickyLeft: true }
+        ];
         return [
-          { key: '服務單位', label: '服務單位' },
-          { key: '姓名', label: '姓名' },
-          { key: '師資統合獲證年度', label: '師資獲證年度', numeric: true },
-          { key: '師資年限', label: '師資年限', numeric: true },
-          { key: '最近一次帶初訓日', label: '最近一次帶初訓日', numeric: true },
-          { key: '參加下屆師統資格', label: '參加下屆師統資格', numeric: true },
-          ...years.map(year => ({ key: `assistant-year-${year}`, label: year, numeric: true, year }))
+          ...leftColumns,
+          ...regularColumns,
+          ...annualColumns
         ];
       }
 
+      function renderInstructorColumnSettings(years) {
+        const selected = new Set(state.instructorColumnOrder);
+        const regularOptions = instructorFieldOptions.map(option =>
+          `<label class="instructor-column-option"><input type="checkbox" data-instructor-column="${escapeHtml(option.key)}"${selected.has(option.key) ? ' checked' : ''}>${escapeHtml(option.label)}</label>`
+        ).join('');
+        const annualOptions = [...years]
+          .sort((left, right) => Number(left) - Number(right) || left.localeCompare(right, 'zh-Hant'))
+          .map(year => {
+            const key = `assistant-year-${year}`;
+            return `<label class="instructor-column-option"><input type="checkbox" data-instructor-column="${escapeHtml(key)}"${selected.has(key) ? ' checked' : ''}>${escapeHtml(year)} 年帶訓</label>`;
+          }).join('');
+        $('#instructorColumnSettings').innerHTML = `
+          <div class="instructor-column-options">
+            ${regularOptions}
+            ${annualOptions}
+          </div>`;
+      }
+
+      function getInstructorCellValue(row, column, history) {
+        if (column.year) return history.years.includes(column.year) ? '✓' : '';
+        if (column.key === '協助初訓次數') return history.count;
+        if (column.key === '協助初訓年度') return history.years.join('、');
+        return row[column.key];
+      }
+
       function renderInstructorManagement() {
-        if (!isAdmin()) return;
+        if (!isSuperAdmin()) return;
         const rows = getInstructorRows();
         const years = getAssistantTrainingYears(rows);
         const columns = getInstructorColumns(years);
+        renderInstructorColumnSettings(years);
         const head = $('#instructorTableHead');
-        head.innerHTML = `<tr>${columns.map(column =>
-          `<th${column.numeric ? ' class="numeric-column"' : ''} scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort-table="instructors" data-sort-key="${escapeHtml(column.key)}">${escapeHtml(column.label)} <span class="sort-indicator" aria-hidden="true"><i class="fa-solid fa-sort"></i></span></button></th>`
-        ).join('')}</tr>`;
-        $('#instructorManagementStatus').textContent = `在職師資共 ${rows.length} 人；帶訓年度依歷年協助局端初訓紀錄整理。`;
+        head.innerHTML = `<tr>${columns.map(column => {
+          const classes = [
+            column.numeric ? 'numeric-column' : '',
+            column.stickyLeft != null ? 'instructor-sticky-left' : ''
+          ].filter(Boolean).join(' ');
+          return `<th${classes ? ` class="${classes}"` : ''}${column.stickyLeft === 0 ? ' style="left:0"' : ''} scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort-table="instructors" data-sort-key="${escapeHtml(column.key)}">${escapeHtml(column.label)} <span class="sort-indicator" aria-hidden="true"><i class="fa-solid fa-sort"></i></span></button></th>`;
+        }).join('')}</tr>`;
         if (!columns.some(column => column.key === state.tableSort.instructors.key)) {
           state.tableSort.instructors = { key: '姓名', direction: 1 };
         }
@@ -1088,22 +1453,238 @@
         const histories = new Map(rows.map(row => [row, getInstructorHistory(row)]));
         const sortedRows = sortRows(rows, 'instructors', (row, key) => {
           const history = histories.get(row);
-          if (key.startsWith('assistant-year-')) return history.years.includes(key.slice('assistant-year-'.length)) ? 1 : 0;
-          return row[key];
+          const column = columns.find(item => item.key === key);
+          return column ? getInstructorCellValue(row, column, history) : row[key];
         });
         $('#instructorTableBody').innerHTML = sortedRows.length
           ? sortedRows.map(row => {
               const history = histories.get(row);
-              const yearsForRow = new Set(history.years);
               const cells = columns.map(column => {
                 if (column.year) {
-                  return `<td class="numeric-column">${yearsForRow.has(column.year) ? '<span class="instructor-year-check" aria-label="有帶訓紀錄">✓</span>' : '<span class="instructor-year-check is-empty" aria-hidden="true">—</span>'}</td>`;
+                  return `<td class="numeric-column">${history.years.includes(column.year) ? '<span class="instructor-year-check" aria-label="有帶訓紀錄">✓</span>' : '<span class="instructor-year-check is-empty" aria-hidden="true">—</span>'}</td>`;
                 }
-                return `<td${column.numeric ? ' class="numeric-column"' : ''}>${escapeHtml(text(row[column.key]))}</td>`;
+                const value = getInstructorCellValue(row, column, history);
+                const classes = [
+                  column.numeric ? 'numeric-column' : '',
+                  column.stickyLeft != null ? 'instructor-sticky-left' : ''
+                ].filter(Boolean).join(' ');
+                const eligibility = column.key === '參加下屆師統資格' ? getNextMasterEligibility(row) : null;
+                const content = eligibility === null
+                  ? escapeHtml(text(value))
+                  : `<span class="eligibility-status ${eligibility ? 'is-eligible' : 'is-ineligible'}">${eligibility ? '符合' : '不符合'}</span>`;
+                return `<td${classes ? ` class="${classes}"` : ''}${column.stickyLeft === 0 ? ' style="left:0"' : ''}>${content}</td>`;
               }).join('');
               return `<tr>${cells}</tr>`;
             }).join('')
           : `<tr><td colspan="${columns.length}" class="empty-state">目前沒有符合條件的在職師資。</td></tr>`;
+        if (sortedRows.length) {
+          const unitColumnWidth = $('#instructorTableHead th:first-child').getBoundingClientRect().width;
+          $('#instructorTable').querySelectorAll('tr > :nth-child(2)').forEach(cell => {
+            cell.style.left = `${unitColumnWidth}px`;
+          });
+        }
+      }
+
+      function exportInstructorManagement() {
+        if (!isSuperAdmin()) return;
+        if (!window.XLSX) {
+          notify('Excel 匯出元件載入失敗，請重新整理後再試。', true);
+          return;
+        }
+        const rows = getInstructorRows();
+        if (!rows.length) {
+          notify('目前沒有資料可匯出。', true);
+          return;
+        }
+        const years = getAssistantTrainingYears(rows);
+        const columns = getInstructorColumns(years);
+        const histories = new Map(rows.map(row => [row, getInstructorHistory(row)]));
+        const sortedRows = sortRows(rows, 'instructors', (row, key) => {
+          const column = columns.find(item => item.key === key);
+          return column ? getInstructorCellValue(row, column, histories.get(row)) : row[key];
+        });
+        const data = [
+          columns.map(column => column.label),
+          ...sortedRows.map(row => columns.map(column => {
+            if (column.key === '參加下屆師統資格') {
+              const eligibility = getNextMasterEligibility(row);
+              return eligibility === null ? row[column.key] : eligibility ? '符合' : '不符合';
+            }
+            return getInstructorCellValue(row, column, histories.get(row));
+          }))
+        ];
+        try {
+          const workbook = window.XLSX.utils.book_new();
+          window.XLSX.utils.book_append_sheet(workbook, window.XLSX.utils.aoa_to_sheet(data), '師資人員管理');
+          window.XLSX.writeFile(workbook, `師資人員管理_${new Date().toISOString().slice(0, 10)}.xlsx`);
+        } catch (error) {
+          notify(`Excel 匯出失敗：${error && error.message ? error.message : error}`, true);
+        }
+      }
+
+      const evaluationStatusFields = [
+        ['師資統合-是否合格', '師資統合-是否合格'],
+        ['種子師資-是否合格', '種子師資-是否合格'],
+        ['技術評價-是否合格', '技術評價-是否合格']
+      ];
+
+      function getHealthCenterUnits() {
+        const unitMap = new Map();
+        state.staff.forEach(row => {
+          const unit = String(row['服務單位'] || '').trim();
+          if (!unit.includes('衛生所')) return;
+          if (!unitMap.has(unit)) unitMap.set(unit, []);
+          unitMap.get(unit).push(row);
+        });
+        return [...unitMap.entries()]
+          .sort(([left], [right]) => left.localeCompare(right, 'zh-Hant'))
+          .map(([unit, people]) => ({
+            unit,
+            people: people.sort((left, right) => String(left['姓名'] || '').localeCompare(String(right['姓名'] || ''), 'zh-Hant'))
+          }));
+      }
+
+      function getAnnualEvaluationData() {
+        return getHealthCenterUnits().map(group => {
+          const people = group.people.filter(person => evaluationStatusFields.some(([key]) =>
+            String(person[key] == null ? '' : person[key]).trim() !== ''
+          ));
+          const qualified = people.length > 0 && people.every(person => evaluationStatusFields.every(([key]) =>
+            !['不合格', '缺席'].includes(String(person[key] || '').trim())
+          ));
+          const bonusCount = qualified
+            ? evaluationStatusFields.filter(([key]) => people.some(person => {
+                const status = String(person[key] || '').trim();
+                return status === '合格' || status === '不合格';
+              })).length
+            : 0;
+          return { ...group, people, qualified, bonus: bonusCount * 0.1 };
+        }).filter(group => group.people.length > 0);
+      }
+
+      function getMentorshipEvaluationYears(groups) {
+        const years = new Set();
+        groups.forEach(group => group.people.forEach(person => {
+          const history = parseMentorshipHistory(person['歷年指導紀錄']);
+          if (history.error) return;
+          history.traineeRecords.forEach(record => {
+            const year = String(record.year == null ? '' : record.year).trim();
+            if (year && Number.isFinite(Number(year))) years.add(year);
+          });
+        }));
+        return [...years].sort((left, right) => Number(right) - Number(left) || right.localeCompare(left, 'zh-Hant'));
+      }
+
+      function getMentorshipEvaluationRows(groups, year) {
+        return groups.map(group => ({
+          unit: group.unit,
+          people: group.people.map(person => {
+            const history = parseMentorshipHistory(person['歷年指導紀錄']);
+            const records = history.error ? [] : history.traineeRecords.filter(record =>
+              String(record.year == null ? '' : record.year).trim() === year
+            );
+            return {
+              name: String(person['姓名'] || ''),
+              trainees: records.map(record => [record.city, record.district, record.unit, record.studentName]
+                .map(value => String(value == null ? '' : value).trim())
+                .filter(Boolean)
+                .join('-'))
+                .filter(Boolean)
+            };
+          }).filter(person => person.trainees.length > 0)
+        })).filter(group => group.people.length > 0);
+      }
+
+      function renderHealthCenterEvaluation() {
+        if (!isSuperAdmin()) return;
+        const healthCenterUnits = getHealthCenterUnits();
+        const groups = getAnnualEvaluationData();
+        $('#annualEvaluationHead').innerHTML = `<tr><th scope="col">服務單位</th><th scope="col">學員姓名</th>${evaluationStatusFields.map(([, label]) => `<th class="evaluation-status" scope="col">${escapeHtml(label)}</th>`).join('')}<th class="evaluation-status" scope="col">整體是否合格</th><th class="evaluation-score" scope="col">加分</th></tr>`;
+        $('#annualEvaluationStatus').textContent = `服務單位包含「衛生所」共 ${groups.length} 個；人員 ${groups.reduce((count, group) => count + group.people.length, 0)} 人。`;
+        $('#annualEvaluationBody').innerHTML = groups.length
+          ? groups.map(group => group.people.map((person, index) => {
+              const statusCells = evaluationStatusFields.map(([key]) => `<td class="evaluation-status">${escapeHtml(text(person[key]))}</td>`).join('');
+              return `<tr${index === 0 ? ' class="evaluation-group-start"' : ''}>${index === 0 ? `<td class="evaluation-unit" rowspan="${group.people.length}">${escapeHtml(group.unit)}</td>` : ''}<td class="evaluation-person">${escapeHtml(text(person['姓名']))}</td>${statusCells}${index === 0 ? `<td class="evaluation-status evaluation-unit" rowspan="${group.people.length}">${group.qualified ? '<span class="evaluation-pass">合格</span>' : '<span class="evaluation-fail">不合格</span>'}</td><td class="evaluation-score evaluation-unit" rowspan="${group.people.length}">${group.bonus.toFixed(1)}</td>` : ''}</tr>`;
+            }).join('')).join('')
+          : '<tr><td colspan="7" class="empty-state">目前沒有服務單位包含「衛生所」的資料。</td></tr>';
+
+        const years = getMentorshipEvaluationYears(healthCenterUnits);
+        if (!years.includes(state.mentorshipEvaluationYear)) state.mentorshipEvaluationYear = years[0] || '';
+        const yearSelect = $('#mentorshipEvaluationYear');
+        yearSelect.replaceChildren(...years.map(year => new Option(year, year)));
+        if (!years.length) yearSelect.add(new Option('無可選年度', ''));
+        yearSelect.value = state.mentorshipEvaluationYear;
+        renderMentorshipEvaluationTable(healthCenterUnits, state.mentorshipEvaluationYear);
+      }
+
+      function renderMentorshipEvaluationTable(groups, year) {
+        const rows = getMentorshipEvaluationRows(groups, year);
+        $('#mentorshipEvaluationHead').innerHTML = `<tr><th scope="col">服務單位</th><th scope="col">師資姓名</th><th scope="col">${escapeHtml(year ? `${year} 年度指導學員` : '本年度指導學員')}</th></tr>`;
+        $('#mentorshipEvaluationStatus').textContent = year ? `顯示 ${year} 年度指導初訓學員紀錄。` : '尚無可供選擇的指導初訓年度。';
+        const people = rows.flatMap(group => group.people.map(person => ({ ...person, unit: group.unit })));
+        $('#mentorshipEvaluationBody').innerHTML = people.length
+          ? rows.map(group => group.people.map((person, index) => `<tr${index === 0 ? ' class="evaluation-group-start"' : ''}>${index === 0 ? `<td class="evaluation-unit" rowspan="${group.people.length}">${escapeHtml(group.unit)}</td>` : ''}<td class="evaluation-person">${escapeHtml(text(person.name))}</td><td class="evaluation-trainees">${person.trainees.map(escapeHtml).join('<br>')}</td></tr>`).join('')).join('')
+          : '<tr><td colspan="3" class="empty-state">目前沒有服務單位包含「衛生所」的資料。</td></tr>';
+      }
+
+      function mergeAndCenterEvaluationGroups(sheet, groups, columns) {
+        const merges = [];
+        const unitHeader = window.XLSX.utils.encode_cell({ r: 0, c: 0 });
+        if (sheet[unitHeader]) {
+          sheet[unitHeader].s = {
+            alignment: { horizontal: 'center', vertical: 'center', wrapText: true }
+          };
+        }
+        let startRow = 1;
+        groups.forEach(group => {
+          const endRow = startRow + group.people.length - 1;
+          columns.forEach(column => {
+            const address = window.XLSX.utils.encode_cell({ r: startRow, c: column });
+            if (sheet[address]) {
+              sheet[address].s = {
+                alignment: { horizontal: 'center', vertical: 'center', wrapText: true }
+              };
+            }
+            if (endRow > startRow) {
+              merges.push({ s: { r: startRow, c: column }, e: { r: endRow, c: column } });
+            }
+          });
+          startRow = endRow + 1;
+        });
+        sheet['!merges'] = merges;
+      }
+
+      function exportHealthCenterEvaluation() {
+        if (!isSuperAdmin()) return;
+        if (!window.XLSX) {
+          notify('Excel 匯出元件載入失敗，請重新整理後再試。', true);
+          return;
+        }
+        const annualRows = getAnnualEvaluationData();
+        const annualData = [[
+          '服務單位', '學員姓名', ...evaluationStatusFields.map(([, label]) => label), '整體是否合格', '加分'
+        ]];
+        annualRows.forEach(group => group.people.forEach(person => annualData.push([
+          group.unit,
+          person['姓名'] || '',
+          ...evaluationStatusFields.map(([key]) => person[key] || ''),
+          group.qualified ? '合格' : '不合格',
+          group.bonus.toFixed(1)
+        ])));
+
+        const year = state.mentorshipEvaluationYear;
+        const mentorshipData = [['服務單位', '師資姓名', year ? `${year} 年度指導學員` : '本年度指導學員']];
+        getMentorshipEvaluationRows(getHealthCenterUnits(), year).forEach(group => group.people.forEach(person => {
+          mentorshipData.push([group.unit, person.name, person.trainees.join('\n')]);
+        }));
+        const workbook = window.XLSX.utils.book_new();
+        const annualSheet = window.XLSX.utils.aoa_to_sheet(annualData);
+        const mentorshipSheet = window.XLSX.utils.aoa_to_sheet(mentorshipData);
+        mergeAndCenterEvaluationGroups(annualSheet, annualRows, [0, 5, 6]);
+        mergeAndCenterEvaluationGroups(mentorshipSheet, getMentorshipEvaluationRows(getHealthCenterUnits(), year), [0]);
+        window.XLSX.utils.book_append_sheet(workbook, annualSheet, '年度參訓統計');
+        window.XLSX.utils.book_append_sheet(workbook, mentorshipSheet, '指導初訓統計');
+        window.XLSX.writeFile(workbook, `衛生所考評_${new Date().toISOString().slice(0, 10)}.xlsx`);
       }
 
       function openModal(title, content, footer = '', preservePrevious = false, modalClass = '') {
@@ -1139,6 +1720,16 @@
       function closeTopModal() {
         const modals = $('#modalRoot').querySelectorAll('.modal-backdrop');
         if (modals.length) dismissModal(modals[modals.length - 1]);
+      }
+
+      function setTopModalSubmitting(submitting) {
+        const backdrop = $('#modalRoot').lastElementChild;
+        if (!backdrop) return;
+        const modal = backdrop.querySelector('.modal');
+        modal.setAttribute('aria-busy', String(submitting));
+        $('#modalRoot').querySelectorAll('[data-dismiss="true"]').forEach(button => {
+          button.disabled = submitting;
+        });
       }
 
       function dismissModal(backdrop) {
@@ -1185,14 +1776,42 @@
         return parsed;
       }
 
-      function renderMentorshipRecordTable(title, records, fields) {
+      function renderMentorshipRecordTable(title, records, fields, type) {
         const isNumericField = key => ['year', 'shots'].includes(key);
-        const body = records.length
-          ? `<div class="history-table-wrap"><table class="history-table"><thead><tr>${fields.map(([label, key]) => `<th${isNumericField(key) ? ' class="numeric-column"' : ''} scope="col">${escapeHtml(label)}</th>`).join('')}</tr></thead><tbody>${records.map(record =>
-              `<tr>${fields.map(([, key]) => `<td${isNumericField(key) ? ' class="numeric-column"' : ''}>${escapeHtml(text(record[key]))}</td>`).join('')}</tr>`
-            ).join('')}</tbody></table></div>`
-          : '<p class="history-empty">目前沒有紀錄。</p>';
-        return `<article class="history-panel"><h4>${escapeHtml(title)}</h4>${body}</article>`;
+        const formatField = (record, key) => key === 'qualified'
+          ? (record[key] === true || String(record[key]).toLowerCase() === 'true' ? '是' : '否')
+          : text(record[key]);
+        const sort = state.historyTableSort[type];
+        const collator = new Intl.Collator('zh-Hant', { numeric: true, sensitivity: 'variant' });
+        const sortedRecords = records.map((record, index) => ({ record, index })).sort((left, right) => {
+          const leftValue = left.record[sort.key];
+          const rightValue = right.record[sort.key];
+          if (leftValue == null || leftValue === '') return rightValue == null || rightValue === '' ? left.index - right.index : 1;
+          if (rightValue == null || rightValue === '') return -1;
+          const comparison = ['year', 'shots', 'internshipScore'].includes(sort.key)
+            ? Number(leftValue) - Number(rightValue)
+            : collator.compare(formatField(left.record, sort.key), formatField(right.record, sort.key));
+          return comparison ? comparison * sort.direction : left.index - right.index;
+        });
+        const headers = fields.map(([label, key]) => {
+          const numericClass = isNumericField(key) || key === 'internshipScore' || key === 'qualified' ? ' class="numeric-column"' : '';
+          const direction = sort.key === key ? (sort.direction === 1 ? 'ascending' : 'descending') : 'none';
+          const icon = sort.key === key ? (sort.direction === 1 ? 'fa-sort-up' : 'fa-sort-down') : 'fa-sort';
+          return `<th${numericClass} scope="col" aria-sort="${direction}"><button class="sort-button" type="button" data-history-sort="${type}" data-sort-key="${key}">${escapeHtml(label)} <span class="sort-indicator" aria-hidden="true"><i class="fa-solid ${icon}"></i></span></button></th>`;
+        }).join('');
+        const body = sortedRecords.map(({ record, index }) => `<tr>${fields.map(([label, key]) => {
+          const numericClass = isNumericField(key) || key === 'internshipScore' || key === 'qualified' ? ' class="numeric-column"' : '';
+          const canEdit = isSuperAdmin() && (type === 'assistant' ? key === 'year' : key === 'studentName');
+          const value = escapeHtml(formatField(record, key));
+          const content = canEdit
+            ? `<button class="history-edit-value" type="button" data-history-edit="${type}" data-record-index="${index}" aria-label="修改${escapeHtml(label)}：${value}">${value}</button>`
+            : value;
+          return `<td${numericClass}>${content}</td>`;
+        }).join('')}</tr>`).join('');
+        const addButton = isSuperAdmin()
+          ? `<button class="outline-button history-add-button" type="button" data-history-add="${type}">新增</button>`
+          : '';
+        return `<article class="history-panel"><h4>${escapeHtml(title)}</h4><div class="history-table-wrap"><table class="history-table"><thead><tr>${headers}</tr></thead><tbody>${body}</tbody></table>${records.length ? '' : '<p class="history-empty">目前沒有紀錄。</p>'}</div>${addButton}</article>`;
       }
 
       function buildDetailSectionToggle(title, contentId, collapsible) {
@@ -1203,17 +1822,14 @@
 
       function buildMentorshipHistoryContent(row, collapsible = false) {
         if (!Object.prototype.hasOwnProperty.call(row, '歷年指導紀錄')) return '';
-        const rowIndex = state.staff.indexOf(row);
         const contentId = 'profile-history-content';
-        const editButton = isAdmin()
-          ? `<button class="detail-edit-button" type="button" data-row-index="${rowIndex}" data-edit-field="歷年指導紀錄" aria-label="修改歷年指導紀錄"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> 修改</button>`
-          : '';
+        const rowIndex = state.staff.indexOf(row);
         const history = parseMentorshipHistory(row['歷年指導紀錄']);
         if (history.error) {
-          return `<section class="detail-section"><h3 class="history-section-head">${buildDetailSectionToggle('歷年指導紀錄', contentId, collapsible)}${editButton}</h3><div${collapsible ? ` id="${contentId}"` : ''} class="detail-section-content"><div class="detail-section-inner"><p class="history-error">${escapeHtml(history.error)}</p></div></div></section>`;
+          return `<section class="detail-section" data-history-row-index="${rowIndex}"><h3 class="history-section-head">${buildDetailSectionToggle('歷年指導紀錄', contentId, collapsible)}</h3><div${collapsible ? ` id="${contentId}"` : ''} class="detail-section-content"><div class="detail-section-inner"><p class="history-error">${escapeHtml(history.error)}</p></div></div></section>`;
         }
-        return `<section class="detail-section"><h3 class="history-section-head">${buildDetailSectionToggle('歷年指導紀錄', contentId, collapsible)}${editButton}</h3><div${collapsible ? ` id="${contentId}"` : ''} class="detail-section-content"><div class="detail-section-inner"><div class="history-grid">${
-          renderMentorshipRecordTable('協助局端初訓', history.assistantRecords, [['年度', 'year']])
+        return `<section class="detail-section" data-history-row-index="${rowIndex}"><h3 class="history-section-head">${buildDetailSectionToggle('歷年指導紀錄', contentId, collapsible)}</h3><div${collapsible ? ` id="${contentId}"` : ''} class="detail-section-content"><div class="detail-section-inner"><div class="history-grid">${
+          renderMentorshipRecordTable('協助局端初訓', history.assistantRecords, [['年度', 'year']], 'assistant')
         }${
           renderMentorshipRecordTable('指導初訓學員', history.traineeRecords, [
             ['年度', 'year'],
@@ -1221,9 +1837,39 @@
             ['所在縣市', 'city'],
             ['行政區域', 'district'],
             ['服務單位名稱', 'unit'],
-            ['指導注射次數', 'shots']
-          ])
+            ['指導注射次數', 'shots'],
+            ['實習分數', 'internshipScore'],
+            ['合格', 'qualified']
+          ], 'trainee')
         }</div></div></div></section>`;
+      }
+
+      function handleMentorshipHistoryClick(event) {
+        const sortButton = event.target.closest('button[data-history-sort]');
+        const editButton = event.target.closest('button[data-history-edit]');
+        const addButton = event.target.closest('button[data-history-add]');
+        if (!sortButton && !editButton && !addButton) return false;
+        const section = event.target.closest('.detail-section[data-history-row-index]');
+        const row = section && state.staff[Number(section.dataset.historyRowIndex)];
+        if (!section || !row) return true;
+        if (sortButton) {
+          const sort = state.historyTableSort[sortButton.dataset.historySort];
+          if (sort.key === sortButton.dataset.sortKey) sort.direction *= -1;
+          else {
+            sort.key = sortButton.dataset.sortKey;
+            sort.direction = 1;
+          }
+          const collapsible = Boolean(section.querySelector('#profile-history-content'));
+          section.outerHTML = buildMentorshipHistoryContent(row, collapsible);
+          return true;
+        }
+        if (editButton || addButton) {
+          const button = editButton || addButton;
+          const index = editButton ? Number(editButton.dataset.recordIndex) : null;
+          requestMentorshipHistoryEdit(row, button.dataset.historyEdit || button.dataset.historyAdd, index);
+          return true;
+        }
+        return false;
       }
 
       function buildStaffDetailsContent(row, collapsible = false) {
@@ -1233,7 +1879,7 @@
             ['服務單位', '服務單位'],
             ['姓名', '姓名'],
             ['生日', '生日'],
-            ['身分證號', row['身分證號'] ? '身分證號' : '身分證字號']
+            ['身分證號', Object.prototype.hasOwnProperty.call(row, '身分證號') ? '身分證號' : '身分證字號']
           ]],
           ['聯絡資料', [
             ['聯絡電話', '聯絡電話'],
@@ -1262,12 +1908,26 @@
           const contentId = `profile-detail-section-${index}`;
           return `<section class="detail-section"><h3>${buildDetailSectionToggle(title, contentId, collapsible)}</h3><div${collapsible ? ` id="${contentId}"` : ''} class="detail-section-content"><div class="detail-section-inner"><div class="detail-grid">${fields.map(([label, field]) => {
             const value = field === '生日' ? formatBirthday(row[field]) : row[field];
+            const isIdentityField = ['身分證號', '身分證字號'].includes(field);
+            const isOwnRecord = isOwnStaffRecord(row);
+            const identityNumber = isIdentityField ? String(row[field] == null ? '' : row[field]).trim() : '';
+            const displayValue = isIdentityField
+              ? (isOwnRecord && identityNumber ? maskIdentityForDisplay(identityNumber) : '非本人不可檢視')
+              : text(value);
+            const eligibility = field === '參加下屆師統資格' ? getNextMasterEligibility(row) : null;
+            const renderedValue = eligibility === null
+              ? escapeHtml(displayValue)
+              : `<span class="eligibility-status ${eligibility ? 'is-eligible' : 'is-ineligible'}">${eligibility ? '符合' : '不符合'}</span>`;
             const directEdit = canDirectEditField(row, field);
-            const buttonLabel = isAdmin() || directEdit ? '修改' : '申請修改';
-            const editButton = editableFields[field]
+            const buttonLabel = isSuperAdmin() || directEdit ? '修改' : '申請修改';
+            const editButton = editableFields[field] && (!isIdentityField || isOwnRecord)
                 ? `<button class="detail-edit-button" type="button" data-row-index="${rowIndex}" data-edit-field="${escapeHtml(field)}" aria-label="${buttonLabel}${escapeHtml(label)}"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> ${buttonLabel}</button>`
               : '';
-            return `<div class="detail-item"><div class="detail-label">${escapeHtml(label)}</div><div class="detail-value"><span class="detail-value-text">${escapeHtml(text(value))}</span>${editButton}</div></div>`;
+            const identityToggle = identityNumber && isOwnRecord
+              ? `<button class="identity-visibility-button" type="button" data-identity-toggle data-identity-full="${escapeHtml(identityNumber)}" aria-label="按住以顯示完整身分證字號" title="按住以顯示完整身分證字號" aria-pressed="false"><i class="fa-solid fa-eye" aria-hidden="true"></i></button>`
+              : '';
+            const actions = identityToggle || editButton ? `<span class="detail-value-actions">${identityToggle}${editButton}</span>` : '';
+            return `<div class="detail-item"><div class="detail-label">${escapeHtml(label)}</div><div class="detail-value"${isIdentityField ? ' data-identity-container' : ''}><span class="detail-value-text"${isIdentityField ? ' data-identity-value' : ''}>${renderedValue}</span>${actions}</div></div>`;
           }).join('')}</div></div></div></section>`;
         }).join('');
         return content + buildMentorshipHistoryContent(row, collapsible);
@@ -1275,12 +1935,20 @@
 
       function renderPersonalProfile() {
         const content = $('#personalProfileContent');
+        if (!state.directoryLoaded) {
+          content.innerHTML = '<div class="panel empty-state">正在載入個人資料…</div>';
+          return;
+        }
+        if (state.directoryError) {
+          content.innerHTML = `<div class="panel empty-state">個人資料載入失敗：${escapeHtml(state.directoryError)}<br><button class="outline-button" type="button" data-reload-directory>重新載入</button></div>`;
+          return;
+        }
         const row = state.staff.find(staffRow =>
           String(staffRow['姓名'] || '').trim() === state.user.name &&
           String(staffRow['生日'] || '').trim() === state.user.birthday
         );
         if (!row) {
-          content.innerHTML = '<div class="panel empty-state">載入個人資料中...。</div>';
+          content.innerHTML = '<div class="panel empty-state">目前清冊中找不到與登入者相符的個人資料，請重新載入或確認姓名與生日資料。<br><button class="outline-button" type="button" data-reload-directory>重新載入</button></div>';
           return;
         }
         content.innerHTML = buildStaffDetailsContent(row, true);
@@ -1288,11 +1956,17 @@
 
       function renderTrainingRegistration() {
         const cards = $('#trainingRegistrationGrid').querySelectorAll('[data-training-key]');
+        const registrationButtons = $('#trainingRegistrationGrid').querySelectorAll('[data-training-action]');
+        const availability = $('#trainingRegistrationAvailability');
+        const trainingReview = $('#trainingRegistrationReview');
         if (!state.directoryLoaded) {
+          availability.textContent = '正在確認報名期間…';
+          trainingReview.classList.add('hidden');
+          trainingReview.innerHTML = '';
           cards.forEach(card => {
             $('.training-status', card).textContent = '載入中';
-            $('.training-entry-description', card).textContent = '正在讀取個人參訓建議。';
           });
+          registrationButtons.forEach(button => button.disabled = true);
           return;
         }
 
@@ -1300,25 +1974,382 @@
           String(staffRow['姓名'] || '').trim() === state.user.name &&
           String(staffRow['生日'] || '').trim() === state.user.birthday
         );
+        if (row) {
+          const check = String(row['檢核'] || '').trim() || '未提供';
+          const recommendations = String(row['建議參訓項目'] || '').trim() || '無';
+          trainingReview.innerHTML = `<i class="fa-solid fa-clipboard-check" aria-hidden="true"></i><div><div><strong>檢核：</strong>${escapeHtml(check)}</div><div><strong>建議參訓項目：</strong>${escapeHtml(recommendations)}</div></div>`;
+          trainingReview.classList.remove('hidden');
+        } else {
+          trainingReview.classList.add('hidden');
+          trainingReview.innerHTML = '';
+        }
+
+        const registrationWindow = state.trainingRegistrationProfile && state.trainingRegistrationProfile.registrationWindow;
+        const windowErrorMessages = {
+          SETTINGS_NOT_FOUND: '找不到「設定」工作表，無法確認報名期間，請聯絡系統管理人員。',
+          SETTINGS_FIELDS_MISSING: `「設定」工作表缺少欄位：${(registrationWindow && registrationWindow.missingSettings || []).map(escapeHtml).join('、')}`,
+          SETTINGS_DATE_RANGE_INVALID: '「設定」工作表中的報名年度訓練日期區間無效，請聯絡系統管理人員。'
+        };
+        if (!registrationWindow || registrationWindow.error) {
+          availability.innerHTML = `<i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><div>${windowErrorMessages[registrationWindow && registrationWindow.error] || '無法確認報名期間，請重新登入後再試。'}</div>`;
+          cards.forEach(card => {
+            $('.training-status', card).textContent = '未開放';
+            $('.training-status', card).classList.remove('is-recommended');
+            card.classList.remove('is-recommended');
+          });
+          registrationButtons.forEach(button => button.disabled = true);
+          return;
+        }
+
+        if (!registrationWindow.open) {
+          const statusText = registrationWindow.status === 'NOT_STARTED' ? '尚未開放' : '已截止';
+          availability.innerHTML = `<i class="fa-solid fa-lock" aria-hidden="true"></i><div>報名年度訓練${statusText}（開放期間：${escapeHtml(registrationWindow.startDate)} 至 ${escapeHtml(registrationWindow.endDate)}）。</div>`;
+          cards.forEach(card => {
+            $('.training-status', card).textContent = statusText;
+            $('.training-status', card).classList.remove('is-recommended');
+            card.classList.remove('is-recommended');
+          });
+          registrationButtons.forEach(button => button.disabled = true);
+          return;
+        }
+        availability.innerHTML = `<i class="fa-solid fa-calendar-check" aria-hidden="true"></i><div>報名期間：${escapeHtml(registrationWindow.startDate)} 至 ${escapeHtml(registrationWindow.endDate)}。</div>`;
+
         if (!row) {
           cards.forEach(card => {
             $('.training-status', card).textContent = '無法判斷';
             $('.training-status', card).classList.remove('is-recommended');
-            $('.training-entry-description', card).textContent = '目前無法讀取個人建議參訓項目。';
             card.classList.remove('is-recommended');
           });
+          registrationButtons.forEach(button => button.disabled = true);
           return;
         }
+        registrationButtons.forEach(button => button.disabled = false);
 
         const recommendations = String(row['建議參訓項目'] || '');
         cards.forEach(card => {
           const isRecommended = recommendations.includes(card.dataset.trainingKey);
           $('.training-status', card).textContent = isRecommended ? '建議報名' : '未列入建議';
           $('.training-status', card).classList.toggle('is-recommended', isRecommended);
-          $('.training-entry-description', card).textContent = isRecommended
-            ? '已列入您的建議參訓項目。'
-            : '目前未列入您的建議參訓項目。';
           card.classList.toggle('is-recommended', isRecommended);
+        });
+      }
+
+      function showTrainingProfileMissing(missingFields) {
+        const content = `<p class="registration-note">報名前請先補齊以下個人資料：<strong>${escapeHtml(missingFields.join('、'))}</strong>。完成維護後再回到此頁報名。</p>`;
+        const footer = '<button class="outline-button" type="button" data-dismiss="true">稍後處理</button><button id="goToPersonalProfileButton" class="primary-button" type="button">前往檢視個人資料</button>';
+        openModal('請先維護個人資料', content, footer, false, 'registration-modal');
+        $('#goToPersonalProfileButton').addEventListener('click', () => {
+          closeModal();
+          setView('personal');
+        });
+      }
+
+      function openAnnualTrainingRegistration(profile, trainingName) {
+        const check = String(profile.check || '');
+        const isCertificateExpired = trainingName === '師資統合'
+          ? check.includes('師資過期')
+          : check.includes('施打效期過期');
+        const readonlyField = (id, label, value, isIdentity = false) => {
+          if (!isIdentity) return `<div class="field"><label for="${id}">${label}</label><input id="${id}" type="text" value="${escapeHtml(value)}" readonly></div>`;
+          const identityNumber = String(value || '').trim();
+          return `<div class="field"><label for="${id}">${label}</label><div class="identity-field-control" data-identity-container><input id="${id}" data-identity-value type="text" value="${escapeHtml(maskIdentityForDisplay(identityNumber))}" readonly><button class="identity-visibility-button" type="button" data-identity-toggle data-identity-full="${escapeHtml(identityNumber)}" aria-label="按住以顯示完整身分證字號" title="按住以顯示完整身分證字號" aria-pressed="false"><i class="fa-solid fa-eye" aria-hidden="true"></i></button></div></div>`;
+        };
+        const content = `
+          <form id="annualTrainingRegistrationForm" class="form-grid">
+            ${readonlyField('registrationUnit', '服務單位', profile.unit)}
+            ${readonlyField('registrationName', '姓名', profile.name)}
+            ${readonlyField('registrationIdentity', '身分證字號', profile.identityNumber, true)}
+            ${readonlyField('registrationPhone', '聯絡電話', profile.phone)}
+            ${readonlyField('registrationEmail', 'E-MAIL', profile.email)}
+            ${readonlyField('initialTrainingYear', '初訓獲證年度', profile.initialTrainingYear)}
+            ${trainingName === '師資統合'
+              ? `${readonlyField('masterInstructorYear', '師資統合獲證年度', profile.masterInstructorYear)}
+                 ${readonlyField('seedInstructorYear', '種子師資獲證年度', profile.seedInstructorYear)}
+                 ${readonlyField('skillEvaluationYear', '技術評價獲證年度', profile.skillEvaluationYear)}
+                 ${readonlyField('latestTrainingYear', '最近一次帶初訓年度', profile.latestTrainingYear)}`
+              : readonlyField('skillEvaluationYear', '近次技術評價獲證年度', profile.skillEvaluationYear)}
+            <div class="annual-training-fields"><div class="field"><label for="recentServiceYear">最近一次執行 BCG 接種或 TST 年度 <span class="required-mark">*</span></label><p class="registration-note">請填寫民國年。</p><input id="recentServiceYear" name="recentServiceYear" type="number" min="1" max="${new Date().getFullYear() - 1911}" step="1" required></div>
+            <div class="field choice-field"><span class="field-label">葷素 <span class="required-mark">*</span></span><div class="choice-group" role="radiogroup" aria-label="葷素"><label class="choice-option"><input type="radio" name="mealPreference" value="葷" required>葷</label><label class="choice-option"><input type="radio" name="mealPreference" value="素" required>素</label></div></div></div>
+            <div class="field registration-note-field"><label for="registrationNote">備註</label>${isCertificateExpired ? '<p class="registration-note registration-warning">您的證書已過期，報名該訓練請備註原因（如：育嬰假、補考師資統合等）</p>' : ''}<textarea id="registrationNote" name="note" rows="4" maxlength="500"></textarea></div>
+          </form>`;
+        const footer = '<button class="outline-button" type="button" data-dismiss="true">取消</button><button id="submitAnnualTrainingButton" class="primary-button" type="button">提交</button>';
+        openModal(`${escapeHtml(trainingName)}報名`, content, footer, false, 'registration-modal');
+        $('#submitAnnualTrainingButton').closest('.modal-foot').classList.add('form-submit-centered');
+        const form = $('#annualTrainingRegistrationForm');
+        $('#submitAnnualTrainingButton').addEventListener('click', () => {
+          if (!form.reportValidity()) return;
+          const formData = {
+            mealPreference: form.querySelector('[name="mealPreference"]:checked').value,
+            recentServiceYear: $('#recentServiceYear', form).value,
+            note: $('#registrationNote', form).value
+          };
+          const button = $('#submitAnnualTrainingButton');
+          button.disabled = true;
+          button.textContent = '送出中…';
+          setTopModalSubmitting(true);
+          const runner = google.script.run
+            .withSuccessHandler(() => {
+              closeModal();
+              notify(`${trainingName}報名資料已送出。`);
+            })
+            .withFailureHandler(error => {
+              button.disabled = false;
+              button.textContent = '提交';
+              setTopModalSubmitting(false);
+              notify(`報名失敗：${error && error.message ? error.message : error}`, true);
+            });
+          if (trainingName === '師資統合') {
+            runner.submitMasterInstructorRegistration(state.user.name, state.user.birthday, formData, state.profile.testToken || '');
+          } else if (trainingName === '種子師資') {
+            runner.submitSeedInstructorRegistration(state.user.name, state.user.birthday, formData, state.profile.testToken || '');
+          } else {
+            runner.submitSkillEvaluationRegistration(state.user.name, state.user.birthday, formData, state.profile.testToken || '');
+          }
+        });
+      }
+
+      function loadTrainingRegistrationProfile() {
+        if (state.trainingRegistrationProfile) return Promise.resolve(state.trainingRegistrationProfile);
+        if (state.trainingRegistrationProfilePromise) return state.trainingRegistrationProfilePromise;
+
+        const userName = state.user.name;
+        const userBirthday = state.user.birthday;
+        const request = new Promise((resolve, reject) => {
+          google.script.run
+            .withSuccessHandler(profile => {
+              if (!state.user || state.user.name !== userName || state.user.birthday !== userBirthday) {
+                reject(new Error('登入狀態已變更，請重新開啟表單。'));
+                return;
+              }
+              if (!profile || profile.error) {
+                if (state.trainingRegistrationProfilePromise === request) state.trainingRegistrationProfilePromise = null;
+                reject(new Error('無法載入報名資料，請重新登入後再試。'));
+                return;
+              }
+              if (state.trainingRegistrationProfilePromise === request) {
+                state.trainingRegistrationProfile = profile;
+                state.trainingRegistrationProfilePromise = null;
+                if (state.currentView === 'trainingRegistration') renderTrainingRegistration();
+              }
+              resolve(profile);
+            })
+            .withFailureHandler(error => {
+              if (state.trainingRegistrationProfilePromise === request) state.trainingRegistrationProfilePromise = null;
+              reject(error);
+            })
+            .getOwnTrainingRegistrationProfile(userName, userBirthday, state.profile.testToken || '');
+        });
+        state.trainingRegistrationProfilePromise = request;
+        return request;
+      }
+
+      function preloadTrainingRegistrationProfile() {
+        loadTrainingRegistrationProfile().catch(() => {});
+      }
+
+      function requestAnnualTrainingRegistration(button, confirmed = false) {
+        if (!state.trainingRegistrationProfile ||
+            !state.trainingRegistrationProfile.registrationWindow ||
+            !state.trainingRegistrationProfile.registrationWindow.open) {
+          renderTrainingRegistration();
+          return;
+        }
+        const card = button.closest('[data-training-key]');
+        if (!confirmed && card && !card.classList.contains('is-recommended')) {
+          const trainingName = card.dataset.trainingKey;
+          const content = `<p class="registration-note">此項目目前未列入您今年的建議報名項目，仍要報名${escapeHtml(trainingName)}嗎？</p>`;
+          const footer = '<button class="outline-button" type="button" data-dismiss="true">返回</button><button id="confirmUnrecommendedRegistrationButton" class="primary-button" type="button">仍要報名</button>';
+          openModal('確認報名項目', content, footer, false, 'registration-modal');
+          $('#confirmUnrecommendedRegistrationButton').addEventListener('click', () => {
+            closeModal();
+            requestAnnualTrainingRegistration(button, true);
+          });
+          return;
+        }
+
+        button.disabled = true;
+        loadTrainingRegistrationProfile()
+          .then(profile => {
+            button.disabled = false;
+            const missingFields = [
+              ['生日', profile.birthday],
+              ['身分證字號', profile.identityNumber],
+              ['聯絡電話', profile.phone],
+              ['E-MAIL', profile.email]
+            ].filter(([, value]) => !String(value || '').trim()).map(([label]) => label);
+            if (missingFields.length) {
+              showTrainingProfileMissing(missingFields);
+              return;
+            }
+            openAnnualTrainingRegistration(profile, card.dataset.trainingKey);
+          })
+          .catch(error => {
+            button.disabled = false;
+            notify(`無法載入報名資料：${error && error.message ? error.message : error}`, true);
+          });
+      }
+
+      function renderAssistedTrainingSurvey() {
+        const content = $('#assistedTrainingSurveyContent');
+        if (state.assistedTrainingSurveyProfile) {
+          renderAssistedTrainingSurveyForm(state.assistedTrainingSurveyProfile);
+          return;
+        }
+        if (state.assistedTrainingSurveyProfilePromise) return;
+        content.innerHTML = '<div class="panel empty-state">正在載入調查資料…</div>';
+        const userName = state.user.name;
+        const userBirthday = state.user.birthday;
+        const request = new Promise((resolve, reject) => {
+          google.script.run
+            .withSuccessHandler(profile => {
+              if (!state.user || state.user.name !== userName || state.user.birthday !== userBirthday) {
+                reject(new Error('登入狀態已變更，請重新開啟調查。'));
+                return;
+              }
+              resolve(profile);
+            })
+            .withFailureHandler(reject)
+            .getAssistedTrainingSurveyProfile(userName, userBirthday, state.profile.testToken || '');
+        });
+        state.assistedTrainingSurveyProfilePromise = request;
+        request.then(profile => {
+          if (state.assistedTrainingSurveyProfilePromise !== request) return;
+          state.assistedTrainingSurveyProfilePromise = null;
+          if (!profile || !profile.eligible) {
+            state.canAccessAssistedTrainingSurvey = isSuperAdmin();
+            $('#assistedTrainingSurveyNav').classList.toggle('hidden', !isSuperAdmin());
+            content.innerHTML = '<div class="panel empty-state">此調查僅限在職師資填寫。</div>';
+            if (!isSuperAdmin()) setView('personal');
+            return;
+          }
+          state.assistedTrainingSurveyProfile = profile;
+          renderAssistedTrainingSurveyForm(profile);
+        }).catch(error => {
+          if (state.assistedTrainingSurveyProfilePromise === request) state.assistedTrainingSurveyProfilePromise = null;
+          content.innerHTML = `<div class="panel empty-state">調查資料載入失敗：${escapeHtml(error && error.message ? error.message : error)}</div>`;
+        });
+      }
+
+      function renderAssistedTrainingSurveyForm(profile) {
+        const content = $('#assistedTrainingSurveyContent');
+        const settingsError = profile.error === 'SETTINGS_NOT_FOUND'
+          ? '找不到「設定」工作表，請聯絡系統管理人員。'
+          : profile.error === 'SETTINGS_FIELDS_MISSING'
+            ? `「設定」工作表缺少欄位：${(profile.missingSettings || []).map(escapeHtml).join('、')}`
+            : profile.error === 'STAFF_FIELDS_NOT_FOUND'
+              ? '清冊缺少在職/師資資格欄位，請聯絡系統管理人員。'
+              : profile.surveyWindow && profile.surveyWindow.error === 'SETTINGS_DATE_RANGE_INVALID'
+                ? '「設定」工作表中的協助初訓調查日期區間無效，請聯絡系統管理人員。'
+              : '';
+        if (settingsError) {
+          content.innerHTML = `<div class="notice warning" role="alert">${settingsError}</div>`;
+          return;
+        }
+        if (profile.surveyWindow && !profile.surveyWindow.open) {
+          const statusText = profile.surveyWindow.status === 'NOT_STARTED' ? '尚未開放' : '已截止';
+          content.innerHTML = `<div class="notice warning" role="status">協助初訓調查${statusText}（開放期間：${escapeHtml(profile.surveyWindow.startDate)} 至 ${escapeHtml(profile.surveyWindow.endDate)}），表單已關閉。</div>`;
+          return;
+        }
+        if (!profile.surveyWindow) {
+          content.innerHTML = '<div class="notice warning" role="alert">無法確認協助初訓調查開放期間，請重新登入後再試。</div>';
+          return;
+        }
+        const readonlyField = (id, label, value) => `<div class="field"><label for="${id}">${label}</label><input id="${id}" type="text" value="${escapeHtml(value)}" readonly></div>`;
+        content.innerHTML = `
+          <div class="notice application-notice" role="note">調查期間：${escapeHtml(profile.surveyWindow.startDate)} 至 ${escapeHtml(profile.surveyWindow.endDate)}。</div>
+          <form id="assistedTrainingSurveyForm" class="form-grid">
+            ${readonlyField('surveyUnit', '服務單位', profile.unit)}
+            ${readonlyField('surveyName', '姓名', profile.name)}
+            ${readonlyField('surveyLatestTrainingDate', '最近一次帶初訓日', profile.latestTrainingDate)}
+            ${readonlyField('surveyNextMasterEligibility', '參加下屆師統資格', String(profile.nextMasterEligibility || '').trim() === '◯' ? '符合' : '不符合')}
+            ${readonlyField('surveyInstructorYears', '師資年限', profile.instructorYears)}
+            <div class="survey-divider" aria-hidden="true"></div>
+            <fieldset class="survey-question">
+              <legend>是否可配合辦理本年度初訓 <span class="required-mark">*</span></legend>
+              <p class="survey-help">第一梯次：${escapeHtml(profile.firstBatch)}\n第二梯次：${escapeHtml(profile.secondBatch)}\n需兩天都可出席，才符合師資統合對象。</p>
+              <div class="choice-group" role="radiogroup" aria-label="是否可配合辦理本年度初訓">
+                <label class="choice-option"><input type="radio" name="canAttendTraining" value="是" required>是</label>
+                <label class="choice-option"><input type="radio" name="canAttendTraining" value="否" required>否</label>
+              </div>
+            </fieldset>
+            <fieldset id="surveyAvailableDetails" class="survey-question" disabled hidden>
+              <legend>可配合出席的梯次 <span class="required-mark">*</span></legend>
+              <div class="choice-group" role="radiogroup" aria-label="可配合出席的梯次">
+                <label class="choice-option"><input type="radio" name="availableBatch" value="第一梯" required>第一梯</label>
+                <label class="choice-option"><input type="radio" name="availableBatch" value="第二梯" required>第二梯</label>
+                <label class="choice-option"><input type="radio" name="availableBatch" value="兩梯都可以" required>兩梯都可以</label>
+              </div>
+              <fieldset class="survey-question">
+                <legend>是否可配合辦理當梯回覆示教 <span class="required-mark">*</span></legend>
+                <p class="survey-help">如您出席的是第一梯，則安排第一梯回覆示教：${escapeHtml(profile.firstDemo)}\n如您出席的是第二梯，則安排第二梯回覆示教：${escapeHtml(profile.secondDemo)}</p>
+                <div class="choice-group" role="radiogroup" aria-label="是否可配合辦理當梯回覆示教">
+                  <label class="choice-option"><input type="radio" name="canAttendDemo" value="是" required>是</label>
+                  <label class="choice-option"><input type="radio" name="canAttendDemo" value="否" required>否</label>
+                </div>
+              </fieldset>
+              <fieldset class="survey-question">
+                <legend>自假或公假出席 <span class="required-mark">*</span></legend>
+                <p class="survey-help">僅自假出席補助助教鐘點費（10,000 元／梯）。</p>
+                <div class="choice-group" role="radiogroup" aria-label="自假或公假出席">
+                  <label class="choice-option"><input type="radio" name="attendanceType" value="自假" required>自假</label>
+                  <label class="choice-option"><input type="radio" name="attendanceType" value="公假" required>公假</label>
+                </div>
+              </fieldset>
+            </fieldset>
+            <fieldset id="surveyUnavailableDetails" class="survey-question" disabled hidden>
+              <legend>無法配合的原因 <span class="required-mark">*</span></legend>
+              <div class="choice-group" role="radiogroup" aria-label="無法配合的原因">
+                <label class="choice-option"><input type="radio" name="unavailableReason" value="排班無法配合" required>排班無法配合</label>
+                <label class="choice-option"><input type="radio" name="unavailableReason" value="已安排其他行程" required>已安排其他行程</label>
+                <label class="choice-option"><input type="radio" name="unavailableReason" value="已無報名師資統合需求" required>已無報名師資統合需求</label>
+                <label class="choice-option"><input type="radio" name="unavailableReason" value="其他" required>其他</label>
+              </div>
+              <div id="surveyOtherReasonField" class="field" hidden>
+                <label for="surveyOtherReason">其他原因 <span class="required-mark">*</span></label>
+                <input id="surveyOtherReason" name="otherReason" type="text" disabled>
+              </div>
+              <div class="notice warning survey-warning" role="note"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><div><strong>師資資格提醒</strong>如仍須保留師資資格，請留意 3 年內是否有協助初訓，以確保能否參與師資統合。</div></div>
+            </fieldset>
+            <div class="survey-submit-row"><button id="submitAssistedTrainingSurvey" class="primary-button" type="submit">提交</button></div>
+          </form>`;
+
+        const form = $('#assistedTrainingSurveyForm');
+        const availableDetails = $('#surveyAvailableDetails', form);
+        const unavailableDetails = $('#surveyUnavailableDetails', form);
+        const otherReasonField = $('#surveyOtherReasonField', form);
+        const otherReasonInput = $('#surveyOtherReason', form);
+        const updateConditionalFields = () => {
+          const canAttend = form.querySelector('[name="canAttendTraining"]:checked')?.value;
+          const showAvailable = canAttend === '是';
+          const showUnavailable = canAttend === '否';
+          availableDetails.hidden = !showAvailable;
+          availableDetails.disabled = !showAvailable;
+          unavailableDetails.hidden = !showUnavailable;
+          unavailableDetails.disabled = !showUnavailable;
+          const showOtherReason = form.querySelector('[name="unavailableReason"]:checked')?.value === '其他';
+          otherReasonField.hidden = !showOtherReason;
+          otherReasonInput.disabled = !showOtherReason;
+          otherReasonInput.required = showOtherReason;
+        };
+        form.addEventListener('change', updateConditionalFields);
+        form.addEventListener('submit', event => {
+          event.preventDefault();
+          if (!form.reportValidity()) return;
+          const button = $('#submitAssistedTrainingSurvey', form);
+          const formData = Object.fromEntries(new FormData(form).entries());
+          button.disabled = true;
+          button.textContent = '送出中…';
+          google.script.run
+            .withSuccessHandler(() => {
+              button.textContent = '已送出';
+              notify('協助初訓調查已送出。');
+            })
+            .withFailureHandler(error => {
+              button.disabled = false;
+              button.textContent = '提交';
+              notify(`送出失敗：${error && error.message ? error.message : error}`, true);
+            })
+            .submitAssistedTrainingSurvey(state.user.name, state.user.birthday, formData, state.profile.testToken || '');
         });
       }
 
@@ -1372,7 +2403,6 @@
       function buildHistoryAssistantFormRow(record = {}) {
         return `<div class="history-edit-row assistant-record" data-history-record="assistant">
           <div class="field"><label>年度<input type="number" min="0" step="1" data-history-field="year" value="${escapeHtml(record.year)}" required></label></div>
-          <div class="history-record-actions"><button class="history-record-drag" type="button" draggable="true" data-history-drag-handle title="拖曳排序" aria-label="拖曳排序"><i class="fa-solid fa-grip" aria-hidden="true"></i></button><button class="history-record-remove" type="button" data-history-action="remove">刪除此筆</button></div>
         </div>`;
       }
 
@@ -1383,130 +2413,207 @@
           ['所在縣市', 'city', 'text'],
           ['行政區域', 'district', 'text'],
           ['服務單位名稱', 'unit', 'text'],
-          ['指導注射次數', 'shots', 'number']
+          ['指導注射次數', 'shots', 'number'],
+          ['實習分數', 'internshipScore', 'number']
         ];
-        return `<div class="history-edit-row trainee-record" data-history-record="trainee">${fields.map(([label, key, type]) =>
-          `<div class="field"><label>${escapeHtml(label)}<input type="${type}" ${type === 'number' ? 'min="0" step="1"' : ''} data-history-field="${key}" value="${escapeHtml(record[key])}" required></label></div>`
-        ).join('')}<div class="history-record-actions"><button class="history-record-drag" type="button" draggable="true" data-history-drag-handle title="拖曳排序" aria-label="拖曳排序"><i class="fa-solid fa-grip" aria-hidden="true"></i></button><button class="history-record-remove" type="button" data-history-action="remove">刪除此筆</button></div></div>`;
+        const rowId = `history-trainee-${++state.historyRecordSequence}`;
+        const locationRecords = getHistoryLocationRecords();
+        const fieldsHtml = fields.map(([label, key, type]) => {
+          const value = String(record[key] == null ? '' : record[key]);
+          if (['city', 'district', 'unit'].includes(key)) {
+            const listId = `${rowId}-${key}-options`;
+            const options = getHistoryLocationOptions(key, locationRecords, record.city, record.district, value);
+            const optionHtml = options.map(option => `<option value="${escapeHtml(option)}"></option>`).join('');
+            return `<div class="field"><label>${escapeHtml(label)}<input type="text" list="${listId}" data-history-field="${key}" data-history-location="${key}" data-history-location-previous="${escapeHtml(value.trim())}" value="${escapeHtml(value)}" required></label><datalist id="${listId}" data-history-location-list="${key}">${optionHtml}</datalist></div>`;
+          }
+          return `<div class="field"><label>${escapeHtml(label)}<input type="${type}" ${type === 'number' ? (key === 'internshipScore' ? 'step="any"' : 'min="0" step="1"') : ''} data-history-field="${key}" value="${escapeHtml(value)}"${key === 'internshipScore' ? '' : ' required'}></label></div>`;
+        }).join('');
+        const qualified = record.qualified === true || String(record.qualified).toLowerCase() === 'true';
+        return `<div class="history-edit-row trainee-record" data-history-record="trainee">${fieldsHtml}<div class="field history-checkbox-field"><label>合格<input type="checkbox" data-history-field="qualified"${qualified ? ' checked' : ''}></label></div></div>`;
       }
 
-      function requestMentorshipHistoryEdit(row) {
-        if (!isAdmin()) {
-          notify('只有管理者可以修改歷年指導紀錄。', true);
+      function getHistoryLocationRecords() {
+        return state.staff.flatMap(staffRow => {
+          const history = parseMentorshipHistory(staffRow['歷年指導紀錄']);
+          if (history.error) return [];
+          return history.traineeRecords.map(record => ({
+            city: String(record.city == null ? '' : record.city).trim(),
+            district: String(record.district == null ? '' : record.district).trim(),
+            unit: String(record.unit == null ? '' : record.unit).trim()
+          }));
+        });
+      }
+
+      function getHistoryLocationOptions(field, records, city, district, currentValue = '') {
+        const selectedCity = String(city == null ? '' : city).trim();
+        const selectedDistrict = String(district == null ? '' : district).trim();
+        const options = new Set(records.filter(record =>
+          field === 'city' || (selectedCity && record.city === selectedCity &&
+            (field !== 'unit' || (selectedDistrict && record.district === selectedDistrict)))
+        ).map(record => record[field]).filter(Boolean));
+        const current = String(currentValue == null ? '' : currentValue).trim();
+        if (current) options.add(current);
+        return [...options].sort((left, right) => left.localeCompare(right, 'zh-Hant'));
+      }
+
+      function refreshHistoryLocationOptions(record) {
+        const locationRecords = getHistoryLocationRecords();
+        const city = record.querySelector('[data-history-location="city"]').value.trim();
+        const district = record.querySelector('[data-history-location="district"]').value.trim();
+        ['city', 'district', 'unit'].forEach(field => {
+          const input = record.querySelector(`[data-history-location="${field}"]`);
+          const list = record.querySelector(`[data-history-location-list="${field}"]`);
+          const options = getHistoryLocationOptions(field, locationRecords, city, district, input.value);
+          list.innerHTML = options.map(option => `<option value="${escapeHtml(option)}"></option>`).join('');
+        });
+      }
+
+      function refreshDetailsAfterEdit(row, field, value, result) {
+        const name = field === '姓名' ? result && result.currentUserName || value : row['姓名'];
+        const birthday = field === '生日' ? result && result.currentUserBirthday || value : row['生日'];
+        loadDirectory(error => {
+          if (error) {
+            notify(`資料已更新，但明細重新載入失敗：${error}`, true);
+            return;
+          }
+          const updatedRow = state.staff.find(item =>
+            String(item['服務單位'] || '').trim() === String(row['服務單位'] || '').trim() &&
+            String(item['姓名'] || '').trim() === String(name || '').trim() &&
+            String(item['生日'] || '').trim() === String(birthday || '').trim()
+          );
+          if (!updatedRow) {
+            notify('資料已更新，但找不到更新後的資料明細。', true);
+            return;
+          }
+          showDetails(updatedRow);
+        });
+      }
+
+      function requestMentorshipHistoryEdit(row, type, recordIndex = null) {
+        if (!isSuperAdmin()) {
+          notify('只有 Super Admin 可以修改歷年指導紀錄。', true);
           return;
         }
+        if (!['assistant', 'trainee'].includes(type)) return;
         const history = parseMentorshipHistory(row['歷年指導紀錄']);
         if (history.error) {
-          notify(`${history.error}，請先修正清冊中的資料格式。`, true);
+          notify(`${history.error}，請先修正清冊中的資料格式後再新增或修改。`, true);
           return;
         }
-        const assistantRows = history.assistantRecords.map(buildHistoryAssistantFormRow).join('');
-        const traineeRows = history.traineeRecords.map(buildHistoryTraineeFormRow).join('');
+        const records = type === 'assistant' ? history.assistantRecords : history.traineeRecords;
+        const isEditing = Number.isInteger(recordIndex);
+        if (isEditing && !records[recordIndex]) return;
+        const record = isEditing ? records[recordIndex] : {};
+        const title = type === 'assistant' ? '協助局端初訓' : '指導初訓學員';
+        const formRow = type === 'assistant'
+          ? buildHistoryAssistantFormRow(record)
+          : buildHistoryTraineeFormRow(record);
+        const returnToDetails = Boolean($('#modalRoot .details-modal'));
         const content = `<p class="subtext">編輯對象：<strong>${escapeHtml(row['姓名'])}</strong></p>
           <form id="historyEditForm" class="history-editor">
             <section class="history-editor-section">
-              <div class="history-editor-head"><h3>協助局端初訓</h3><button class="outline-button" type="button" data-history-action="add-assistant">新增年度</button></div>
-              <div id="assistantHistoryRows" class="history-record-list">${assistantRows}</div>
-            </section>
-            <section class="history-editor-section">
-              <div class="history-editor-head"><h3>指導初訓學員</h3><button class="outline-button" type="button" data-history-action="add-trainee">新增學員紀錄</button></div>
-              <div id="traineeHistoryRows" class="history-record-list">${traineeRows}</div>
+              <div class="history-editor-head"><h3>${isEditing ? '修改' : '新增'}${title}</h3></div>
+              <div class="history-record-list">${formRow}</div>
             </section>
           </form>`;
-        const footer = '<button class="outline-button" type="button" data-dismiss="true">取消</button><button id="saveHistoryButton" class="primary-button" type="button">儲存紀錄</button>';
-        openModal('編輯歷年指導紀錄', content, footer, true);
+        const deleteButton = isEditing
+          ? '<button id="deleteHistoryButton" class="outline-button danger-text" type="button">刪除紀錄</button>'
+          : '';
+        const footer = `<button class="outline-button" type="button" data-dismiss="true">取消</button>${deleteButton}<button id="saveHistoryButton" class="primary-button" type="button">儲存紀錄</button>`;
+        openModal(`${isEditing ? '修改' : '新增'}${title}`, content, footer, true);
         const form = $('#historyEditForm');
-        let draggedRecord = null;
-        form.addEventListener('dragstart', event => {
-          const handle = event.target.closest('[data-history-drag-handle]');
-          if (!handle) {
-            event.preventDefault();
-            return;
-          }
-          draggedRecord = handle.closest('[data-history-record]');
-          draggedRecord.classList.add('is-dragging');
-          event.dataTransfer.effectAllowed = 'move';
-          event.dataTransfer.setData('text/plain', 'history-record');
+        form.addEventListener('input', event => {
+          const input = event.target.closest('[data-history-location]');
+          if (input) refreshHistoryLocationOptions(input.closest('[data-history-record]'));
         });
-        form.addEventListener('dragover', event => {
-          const targetRecord = event.target.closest('[data-history-record]');
-          if (!draggedRecord || !targetRecord || targetRecord.parentElement !== draggedRecord.parentElement) return;
-          if (targetRecord === draggedRecord) return;
-          event.preventDefault();
-          const bounds = targetRecord.getBoundingClientRect();
-          const insertAfter = event.clientY > bounds.top + bounds.height / 2;
-          const list = targetRecord.parentElement;
-          const insertBefore = insertAfter ? targetRecord.nextElementSibling : targetRecord;
-          if (insertBefore === draggedRecord) return;
-          const records = [...list.children];
-          records.forEach(record => record.getAnimations().forEach(animation => animation.cancel()));
-          const previousPositions = new Map(records.map(record => [record, record.getBoundingClientRect()]));
-          list.insertBefore(draggedRecord, insertBefore);
-          previousPositions.forEach((previousBounds, record) => {
-            if (record === draggedRecord) return;
-            const nextBounds = record.getBoundingClientRect();
-            const offsetX = previousBounds.left - nextBounds.left;
-            const offsetY = previousBounds.top - nextBounds.top;
-            if (offsetX || offsetY) {
-              record.animate([
-                { transform: `translate(${offsetX}px, ${offsetY}px)` },
-                { transform: 'translate(0, 0)' }
-              ], { duration: 160, easing: 'ease-out' });
+        form.addEventListener('change', event => {
+          const input = event.target.closest('[data-history-location]');
+          if (!input) return;
+          const record = input.closest('[data-history-record]');
+          const value = input.value.trim();
+          if (value !== input.dataset.historyLocationPrevious) {
+            if (input.dataset.historyLocation === 'city') {
+              record.querySelector('[data-history-location="district"]').value = '';
+              record.querySelector('[data-history-location="unit"]').value = '';
+            } else if (input.dataset.historyLocation === 'district') {
+              record.querySelector('[data-history-location="unit"]').value = '';
             }
-          });
-        });
-        form.addEventListener('dragend', () => {
-          if (draggedRecord) draggedRecord.classList.remove('is-dragging');
-          draggedRecord = null;
-        });
-        form.addEventListener('click', event => {
-          const action = event.target.closest('[data-history-action]');
-          if (!action) return;
-          if (action.dataset.historyAction === 'add-assistant') {
-            $('#assistantHistoryRows', form).insertAdjacentHTML('beforeend', buildHistoryAssistantFormRow());
-          } else if (action.dataset.historyAction === 'add-trainee') {
-            $('#traineeHistoryRows', form).insertAdjacentHTML('beforeend', buildHistoryTraineeFormRow());
-          } else if (action.dataset.historyAction === 'remove') {
-            action.closest('[data-history-record]').remove();
           }
+          input.dataset.historyLocationPrevious = value;
+          refreshHistoryLocationOptions(record);
         });
-        $('#saveHistoryButton').addEventListener('click', () => {
-          if (!form.reportValidity()) return;
-          const records = type => [...form.querySelectorAll(`[data-history-record="${type}"]`)].map(record => {
-            const value = key => record.querySelector(`[data-history-field="${key}"]`).value.trim();
-            if (type === 'assistant') return { year: Number(value('year')) };
-            return {
-              year: Number(value('year')),
-              studentName: value('studentName'),
-              city: value('city'),
-              district: value('district'),
-              unit: value('unit'),
-              shots: Number(value('shots'))
-            };
-          });
-          const value = JSON.stringify({
-            assistantRecords: records('assistant'),
-            traineeRecords: records('trainee')
-          });
-          const button = $('#saveHistoryButton');
+        const persistHistory = (nextHistory, button, pendingLabel, successMessage, closeAll = false) => {
+          const originalLabel = button.textContent;
           button.disabled = true;
-          button.textContent = '儲存中…';
+          button.textContent = pendingLabel;
+          setTopModalSubmitting(true);
           google.script.run
             .withSuccessHandler(() => {
-              closeModal();
-              loadDirectory();
-              notify('歷年指導紀錄已更新。');
+              if (closeAll || !returnToDetails) closeModal();
+              else closeTopModal();
+              if (returnToDetails) refreshDetailsAfterEdit(row);
+              else loadDirectory();
+              notify(successMessage);
             })
             .withFailureHandler(error => {
               button.disabled = false;
-              button.textContent = '儲存紀錄';
+              button.textContent = originalLabel;
+              setTopModalSubmitting(false);
               notify(`更新失敗：${error && error.message ? error.message : error}`, true);
             })
-            .updateStaffFieldAsAdmin(
-              state.user.name, state.user.birthday, row['服務單位'], row['姓名'], row['生日'], '歷年指導紀錄', value,
-              state.profile.testToken || ''
+            .updateStaffFieldAsSuperAdmin(
+              state.user.name, state.user.birthday, row['服務單位'], row['姓名'], row['生日'], '歷年指導紀錄',
+              JSON.stringify(nextHistory), state.profile.testToken || ''
             );
+        };
+        $('#saveHistoryButton').addEventListener('click', () => {
+          if (!form.reportValidity()) return;
+          const recordElement = form.querySelector(`[data-history-record="${type}"]`);
+          const fieldValue = key => recordElement.querySelector(`[data-history-field="${key}"]`).value.trim();
+          let updatedRecord;
+          if (type === 'assistant') {
+            updatedRecord = { year: Number(fieldValue('year')) };
+          } else {
+            const internshipScore = fieldValue('internshipScore');
+            updatedRecord = {
+              year: Number(fieldValue('year')),
+              studentName: fieldValue('studentName'),
+              city: fieldValue('city'),
+              district: fieldValue('district'),
+              unit: fieldValue('unit'),
+              shots: Number(fieldValue('shots')),
+              internshipScore: internshipScore === '' ? null : Number(internshipScore),
+              qualified: recordElement.querySelector('[data-history-field="qualified"]').checked
+            };
+          }
+          const nextHistory = {
+            assistantRecords: history.assistantRecords.map(item => ({ ...item })),
+            traineeRecords: history.traineeRecords.map(item => ({ ...item }))
+          };
+          const targetRecords = type === 'assistant' ? nextHistory.assistantRecords : nextHistory.traineeRecords;
+          if (isEditing) targetRecords[recordIndex] = updatedRecord;
+          else targetRecords.push(updatedRecord);
+          persistHistory(
+            nextHistory, $('#saveHistoryButton'), '儲存中…',
+            `歷年指導紀錄已${isEditing ? '更新' : '新增'}。`
+          );
         });
+        if (isEditing) {
+          $('#deleteHistoryButton').addEventListener('click', () => {
+            const confirmContent = `<p class="registration-note">確定要刪除這筆${escapeHtml(title)}紀錄嗎？此操作無法復原。</p>`;
+            const confirmFooter = '<button class="outline-button" type="button" data-dismiss="true">取消</button><button id="confirmDeleteHistoryButton" class="primary-button" type="button">確認刪除</button>';
+            openModal('確認刪除紀錄', confirmContent, confirmFooter, true);
+            $('#confirmDeleteHistoryButton').addEventListener('click', () => {
+              const nextHistory = {
+                assistantRecords: history.assistantRecords.map(item => ({ ...item })),
+                traineeRecords: history.traineeRecords.map(item => ({ ...item }))
+              };
+              const targetRecords = type === 'assistant' ? nextHistory.assistantRecords : nextHistory.traineeRecords;
+              targetRecords.splice(recordIndex, 1);
+              persistHistory(nextHistory, $('#confirmDeleteHistoryButton'), '刪除中…', '歷年指導紀錄已刪除。', true);
+            });
+          });
+        }
       }
 
       const editableFields = {
@@ -1514,17 +2621,18 @@
         '生日': { type: 'date' },
         '聯絡電話': { type: 'tel' },
         'E-Mail': { type: 'text' },
+        '身分證號': { type: 'text' },
+        '身分證字號': { type: 'text' },
         '師資統合獲證年度': { type: 'number' },
         '種子師資獲證年度': { type: 'number' },
         '最近一次帶初訓日': { type: 'date' },
-        '歷年指導紀錄': { type: 'history' },
         '技術評價獲證年度': { type: 'number' },
         '初訓獲證年度': { type: 'number' },
         '目前是否執行業務': { type: 'select' },
         '未執行業務原因': { type: 'text' }
       };
 
-      const selfDirectEditFields = new Set(['姓名', '生日', '聯絡電話', 'E-Mail']);
+      const selfDirectEditFields = new Set(['姓名', '生日', '聯絡電話', 'E-Mail', '身分證號', '身分證字號']);
 
       function isOwnStaffRecord(row) {
         return String(row['姓名'] || '').trim() === state.user.name &&
@@ -1532,28 +2640,27 @@
       }
 
       function canDirectEditField(row, field) {
-        return !isAdmin() && isOwnStaffRecord(row) && selfDirectEditFields.has(field);
+        return !isSuperAdmin() && isOwnStaffRecord(row) && selfDirectEditFields.has(field);
       }
 
       function requestEdit(row, field) {
         const config = editableFields[field];
-        const adminEdit = isAdmin();
+        const superAdminEdit = isSuperAdmin();
         const selfDirectEdit = canDirectEditField(row, field);
-        const directEdit = adminEdit || selfDirectEdit;
+        const directEdit = superAdminEdit || selfDirectEdit;
         if (!config) {
           notify('此欄位不開放修改。', true);
           return;
         }
-        if (config.type === 'history') {
-          requestMentorshipHistoryEdit(row);
-          return;
-        }
+        const inputValue = ['身分證號', '身分證字號'].includes(field) ? '' : row[field] || '';
         const input = config.type === 'select'
           ? `<select id="editValue"><option value="是" ${row[field] === '是' ? 'selected' : ''}>是</option><option value="否" ${row[field] === '否' ? 'selected' : ''}>否</option></select>`
-          : `<input id="editValue" type="${config.type}" value="${escapeHtml(row[field] || '')}">`;
-        const content = `<p class="subtext">修改對象：<strong>${escapeHtml(row['姓名'])}</strong></p><div class="field"><label for="editValue">修改欄位：${escapeHtml(field)}</label>${input}</div>`;
+          : `<input id="editValue" type="${config.type}" value="${escapeHtml(inputValue)}">`;
+        const targetInfo = isOwnStaffRecord(row) ? '' : `<p class="subtext">修改對象：<strong>${escapeHtml(row['姓名'])}</strong></p>`;
+        const content = `${targetInfo}<div class="field"><label for="editValue">修改欄位：${escapeHtml(field)}</label>${input}</div>`;
         const submitLabel = directEdit ? '儲存變更' : '送出修改申請';
         const footer = `<button class="outline-button" type="button" data-dismiss="true">取消</button><button id="submitEditButton" class="primary-button" type="button">${submitLabel}</button>`;
+        const returnToDetails = Boolean($('#modalRoot .details-modal'));
         openModal(directEdit ? '修改工作人員資料' : '申請修改工作人員資料', content, footer, true);
         $('#submitEditButton').addEventListener('click', () => {
           const value = $('#editValue').value.trim();
@@ -1564,6 +2671,7 @@
           const button = $('#submitEditButton');
           button.disabled = true;
           button.textContent = directEdit ? '儲存中…' : '送出中…';
+          setTopModalSubmitting(true);
           const runner = google.script.run
             .withSuccessHandler(result => {
               if (result === false) {
@@ -1574,8 +2682,15 @@
               if (directEdit) {
                 if (result && result.currentUserName) state.user.name = result.currentUserName;
                 if (result && result.currentUserBirthday) state.user.birthday = result.currentUserBirthday;
-                closeModal();
-                loadDirectory();
+                state.trainingRegistrationProfile = null;
+                state.trainingRegistrationProfilePromise = null;
+                if (returnToDetails) {
+                  closeTopModal();
+                  refreshDetailsAfterEdit(row, field, value, result);
+                } else {
+                  closeModal();
+                  loadDirectory();
+                }
                 notify('資料已直接更新。');
               } else {
                 closeTopModal();
@@ -1585,10 +2700,11 @@
             .withFailureHandler(error => {
               button.disabled = false;
               button.textContent = submitLabel;
+              setTopModalSubmitting(false);
               notify(`${directEdit ? '更新失敗' : '送出失敗'}：${error && error.message ? error.message : error}`, true);
             });
-          if (adminEdit) {
-            runner.updateStaffFieldAsAdmin(
+          if (superAdminEdit) {
+            runner.updateStaffFieldAsSuperAdmin(
               state.user.name, state.user.birthday, row['服務單位'], row['姓名'], row['生日'], field, value,
               state.profile.testToken || ''
             );
@@ -1637,6 +2753,7 @@
           const button = $('#submitAddButton');
           button.disabled = true;
           button.textContent = '送出中…';
+          setTopModalSubmitting(true);
           google.script.run
             .withSuccessHandler(() => {
               closeModal();
@@ -1645,14 +2762,106 @@
             .withFailureHandler(error => {
               button.disabled = false;
               button.textContent = '送出新增申請';
+              setTopModalSubmitting(false);
               notify(`申請失敗：${error && error.message ? error.message : error}`, true);
             })
             .sendNewStaffRequest(formData);
         });
       }
 
+      function normalizeImportHeader(value) {
+        return String(value || '').replace(/\s+/g, '').toLowerCase();
+      }
+
+      function requestBulkUpdateStaff() {
+        if (!isSuperAdmin()) return;
+        if (!window.XLSX) {
+          notify('Excel 匯入元件載入失敗，請重新整理後再試。', true);
+          return;
+        }
+        $('#bulkUpdateExcelFile').click();
+      }
+
+      function importStaffFromExcel(file) {
+        if (!file || !isSuperAdmin()) return;
+        const reader = new FileReader();
+        reader.onerror = () => showBulkImportError('無法讀取所選檔案，請確認檔案可正常開啟。');
+        reader.onload = () => {
+          try {
+            const workbook = window.XLSX.read(new Uint8Array(reader.result), { type: 'array' });
+            const firstSheetName = workbook.SheetNames[0];
+            if (!firstSheetName) throw new Error('Excel 檔案中沒有工作表。');
+            const sheetRows = window.XLSX.utils.sheet_to_json(workbook.Sheets[firstSheetName], {
+              header: 1,
+              raw: true,
+              defval: '',
+              blankrows: false
+            });
+            if (sheetRows.length < 2) throw new Error('Excel 必須包含第 1 列標題及至少一筆資料。');
+            const headers = sheetRows[0].map(value => String(value || '').trim());
+            const normalizedHeaders = headers.map(normalizeImportHeader);
+            const identityHeaders = new Set(['身分證字號', '身分證號']);
+            const identityIndex = normalizedHeaders.findIndex(header => identityHeaders.has(header));
+            if (identityIndex === -1) throw new Error('Excel 第 1 列找不到「身分證字號」欄位。');
+            const seenHeaders = new Set();
+            normalizedHeaders.forEach((header, index) => {
+              if (!header) return;
+              if (seenHeaders.has(header)) throw new Error(`Excel 第 1 列有重複標題：「${headers[index]}」。`);
+              seenHeaders.add(header);
+            });
+            const records = sheetRows.slice(1)
+              .filter(row => row.some(value => String(value == null ? '' : value).trim() !== ''))
+              .map(row => headers.map((header, index) => {
+                const value = row[index];
+                if (value == null) return '';
+                return value instanceof Date ? value.toISOString().slice(0, 10) : value;
+              }));
+            if (!records.length) throw new Error('Excel 中沒有可更新的資料列。');
+            const button = $('#bulkUpdateButton');
+            button.disabled = true;
+            button.textContent = '更新中…';
+            google.script.run
+              .withSuccessHandler(result => {
+                button.disabled = false;
+                button.innerHTML = '<i class="fa-solid fa-file-import" aria-hidden="true"></i> 批次更新名冊';
+                if (!result || result.error) {
+                  showBulkImportError(result && result.error || '伺服器未回傳結果。');
+                  return;
+                }
+                loadDirectory();
+                showBulkImportResult(result);
+              })
+              .withFailureHandler(error => {
+                button.disabled = false;
+                button.innerHTML = '<i class="fa-solid fa-file-import" aria-hidden="true"></i> 批次更新名冊';
+                showBulkImportError(error && error.message ? error.message : error);
+              })
+              .bulkUpdateStaffFromExcel(headers, records, state.profile.testToken || '');
+          } catch (error) {
+            showBulkImportError(`Excel 匯入失敗：${error && error.message ? error.message : error}`);
+          }
+        };
+        reader.readAsArrayBuffer(file);
+      }
+
+      function showBulkImportResult(result) {
+        const failures = Array.isArray(result.failedRows) ? result.failedRows : [];
+        const failedCount = Number.isInteger(result.failedCount) ? result.failedCount : failures.length;
+        const content = `<div class="bulk-import-summary"><div class="bulk-import-count"><strong>${Number(result.updatedRows) || 0}</strong><span>成功更新</span></div><div class="bulk-import-count"><strong>${Number(result.addedRows) || 0}</strong><span>新增</span></div><div class="bulk-import-count failed"><strong>${failedCount}</strong><span>失敗</span></div></div>`;
+        openModal(failedCount ? '批次匯入完成（部分失敗）' : '批次匯入完成', content,
+          '<button class="primary-button" type="button" data-dismiss="true">確認</button>', false, 'bulk-import-result-modal');
+        $('#modalRoot').querySelector('.modal-foot').classList.add('bulk-import-result-actions');
+      }
+
+      function showBulkImportError(message) {
+        const content = `<p class="bulk-import-note">${escapeHtml(message || '發生未知錯誤。')}</p><p class="bulk-import-note">匯入未完成，請確認檔案內容與權限後再試。</p>`;
+        openModal('批次匯入失敗', content,
+          '<button class="primary-button" type="button" data-dismiss="true">關閉</button>', false, 'bulk-import-result-modal');
+      }
+
       function exportStaff() {
-        if (!state.staff.length) {
+        const staffRows = getVisibleStaffRows();
+        if (!staffRows.length) {
           notify('目前沒有資料可匯出。', true);
           return;
         }
@@ -1661,7 +2870,7 @@
           return;
         }
         const columns = [
-          '服務單位', '姓名', ...(isAdmin() ? ['身分證字號'] : []), '生日', '聯絡電話', 'E-Mail',
+          '服務單位', '姓名',
           '師資統合獲證年度', '種子師資獲證年度', '最近一次帶初訓日',
           '技術評價獲證年度', '技術評價\n (皮內注射)\n 獲證年度', '初訓獲證年度',
           'TST獲證年\n (部分縣市特有)', '目前是否執行業務', '未執行業務原因',
@@ -1671,7 +2880,7 @@
           const normalizeHeader = header => String(header || '').replace(/\s+/g, '').toLowerCase();
           const sourceHeaders = Object.keys(state.staff[0]);
           const sourceHeaderMap = new Map(sourceHeaders.map(header => [normalizeHeader(header), header]));
-          const rows = state.staff.map(row => columns.map(column => {
+          const rows = staffRows.map(row => columns.map(column => {
             const sourceHeader = sourceHeaderMap.get(normalizeHeader(column));
             const value = sourceHeader && row[sourceHeader] != null ? row[sourceHeader] : '';
             return normalizeHeader(column) === '生日' ? formatBirthday(value) : value;
@@ -1696,12 +2905,13 @@
       $('#loginForm').addEventListener('submit', event => {
         event.preventDefault();
         const name = $('#loginName').value.trim();
-        const birthday = $('#loginBirthday').value;
-        if (!name || !birthday) {
-          $('#loginMessage').textContent = '請輸入姓名與出生日期。';
+        const identityNumber = $('#loginIdentityNumber').value.trim().toUpperCase();
+        if (!name || !identityNumber) {
+          $('#loginMessage').textContent = '請輸入姓名與身分證字號。';
           return;
         }
-        login(name, birthday);
+        $('#loginIdentityNumber').value = identityNumber;
+        login(name, identityNumber);
       });
       $('#testerLoginButton').addEventListener('click', () => {
         const password = $('#testerPassword').value;
@@ -1715,9 +2925,48 @@
       document.querySelectorAll('.nav-button').forEach(button => {
         button.addEventListener('click', () => setView(button.dataset.view));
       });
-      $('#annualRefreshButton').addEventListener('click', () => loadAnnualResults(true));
+      document.querySelectorAll('[data-evaluation-tab]').forEach(button => {
+        button.addEventListener('click', () => {
+          if (!isSuperAdmin()) return;
+          const selectedTab = button.dataset.evaluationTab;
+          document.querySelectorAll('[data-evaluation-tab]').forEach(tab => {
+            const selected = tab === button;
+            tab.setAttribute('aria-selected', String(selected));
+            tab.tabIndex = selected ? 0 : -1;
+          });
+          $('#annualEvaluationPanel').classList.toggle('hidden', selectedTab !== 'annual');
+          $('#mentorshipEvaluationPanel').classList.toggle('hidden', selectedTab !== 'mentorship');
+        });
+      });
+      $('#mentorshipEvaluationYear').addEventListener('change', event => {
+        state.mentorshipEvaluationYear = event.target.value;
+        renderMentorshipEvaluationTable(getHealthCenterUnits(), state.mentorshipEvaluationYear);
+      });
+      $('#healthCenterEvaluationExport').addEventListener('click', exportHealthCenterEvaluation);
       $('#addStaffButton').addEventListener('click', requestAddStaff);
+      $('#bulkUpdateButton').addEventListener('click', requestBulkUpdateStaff);
+      $('#bulkUpdateExcelFile').addEventListener('change', event => {
+        const file = event.target.files && event.target.files[0];
+        event.target.value = '';
+        importStaffFromExcel(file);
+      });
       $('#exportButton').addEventListener('click', exportStaff);
+      $('#instructorExportButton').addEventListener('click', exportInstructorManagement);
+      $('#instructorColumnSettings').addEventListener('change', event => {
+        const checkbox = event.target.closest('[data-instructor-column]');
+        if (!checkbox) return;
+        const key = checkbox.dataset.instructorColumn;
+        if (checkbox.checked) {
+          if (!state.instructorColumnOrder.includes(key)) state.instructorColumnOrder.push(key);
+        } else {
+          state.instructorColumnOrder = state.instructorColumnOrder.filter(columnKey => columnKey !== key);
+        }
+        renderInstructorManagement();
+      });
+      $('#trainingRegistrationGrid').addEventListener('click', event => {
+        const button = event.target.closest('[data-training-action]');
+        if (button && !button.disabled) requestAnnualTrainingRegistration(button);
+      });
       document.querySelectorAll('[data-stat-filter]').forEach(card => {
         card.addEventListener('click', () => toggleDirectoryFilter(card.dataset.statFilter));
       });
@@ -1728,6 +2977,15 @@
         updateDirectoryFilterStatus();
         renderStaffTable(getDirectoryRows());
       });
+      const updateTestUnitFilter = event => {
+        state.excludeTestUnit = event.target.checked;
+        $('#directoryExcludeTestUnit').checked = state.excludeTestUnit;
+        $('#instructorExcludeTestUnit').checked = state.excludeTestUnit;
+        updateDirectoryUnitOptions();
+        renderDirectory();
+      };
+      $('#directoryExcludeTestUnit').addEventListener('change', updateTestUnitFilter);
+      $('#instructorExcludeTestUnit').addEventListener('change', updateTestUnitFilter);
       $('#staffTableHead').addEventListener('click', event => {
         const toggle = event.target.closest('[data-column-filter-toggle]');
         if (!toggle) return;
@@ -1779,6 +3037,39 @@
         const button = event.target.closest('.sort-button[data-sort-table="instructors"]');
         if (button) changeTableSort(button.dataset.sortTable, button.dataset.sortKey);
       });
+      document.addEventListener('pointerdown', event => {
+        const identityButton = event.target.closest('[data-identity-toggle]');
+        if (identityButton && event.button === 0) setIdentityVisibility(identityButton, true);
+      });
+      document.addEventListener('pointerup', () => {
+        document.querySelectorAll('[data-identity-toggle][aria-pressed="true"]').forEach(button => setIdentityVisibility(button, false));
+      });
+      document.addEventListener('pointercancel', () => {
+        document.querySelectorAll('[data-identity-toggle][aria-pressed="true"]').forEach(button => setIdentityVisibility(button, false));
+      });
+      document.addEventListener('pointerleave', event => {
+        const identityButton = event.target instanceof Element
+          ? event.target.closest('[data-identity-toggle]')
+          : null;
+        if (identityButton && identityButton.getAttribute('aria-pressed') === 'true') setIdentityVisibility(identityButton, false);
+      }, true);
+      document.addEventListener('keydown', event => {
+        if (event.key !== ' ' && event.key !== 'Enter') return;
+        const identityButton = event.target.closest('[data-identity-toggle]');
+        if (identityButton) setIdentityVisibility(identityButton, true);
+      });
+      document.addEventListener('keyup', event => {
+        if (event.key !== ' ' && event.key !== 'Enter') return;
+        const identityButton = event.target.closest('[data-identity-toggle]');
+        if (identityButton) setIdentityVisibility(identityButton, false);
+      });
+      document.addEventListener('focusout', event => {
+        const identityButton = event.target.closest('[data-identity-toggle]');
+        if (identityButton && identityButton.getAttribute('aria-pressed') === 'true') setIdentityVisibility(identityButton, false);
+      });
+      window.addEventListener('blur', () => {
+        document.querySelectorAll('[data-identity-toggle][aria-pressed="true"]').forEach(button => setIdentityVisibility(button, false));
+      });
       document.addEventListener('click', event => {
         if (event.target.closest('.column-filter-control')) return;
         $('#staffTableHead').querySelectorAll('[data-column-filter-toggle][aria-expanded="true"]').forEach(button => {
@@ -1804,6 +3095,10 @@
         if (button.dataset.action === 'detail') showDetails(row);
       });
       $('#personalProfileContent').addEventListener('click', event => {
+        if (event.target.closest('[data-reload-directory]')) {
+          loadDirectory();
+          return;
+        }
         const toggleButton = event.target.closest('button.detail-section-toggle');
         if (toggleButton) {
           const content = document.getElementById(toggleButton.getAttribute('aria-controls'));
@@ -1814,12 +3109,14 @@
           content.inert = expanded;
           return;
         }
+        if (handleMentorshipHistoryClick(event)) return;
         const editButton = event.target.closest('button[data-edit-field]');
         if (!editButton) return;
         const row = state.staff[Number(editButton.dataset.rowIndex)];
         if (row) requestEdit(row, editButton.dataset.editField);
       });
       $('#modalRoot').addEventListener('click', event => {
+        if (handleMentorshipHistoryClick(event)) return;
         const editButton = event.target.closest('button[data-edit-field]');
         if (editButton) {
           const row = state.staff[Number(editButton.dataset.rowIndex)];
@@ -1827,10 +3124,13 @@
           return;
         }
         const closeButton = event.target.closest('button[data-dismiss="true"]');
-        if (closeButton) closeTopModal();
+        if (closeButton && !closeButton.disabled) closeTopModal();
       });
       document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && $('#modalRoot').querySelector('.modal-backdrop')) closeTopModal();
+        if (event.key !== 'Escape') return;
+        if ($('#modalRoot').querySelector('.modal[aria-busy="true"]')) return;
+        if (!$('#modalRoot').querySelector('.modal-backdrop')) return;
+        closeTopModal();
       });
       $('#logoutButton').addEventListener('click', () => {
         if (state.profile && state.profile.testToken) {
@@ -1839,7 +3139,11 @@
         state.user = null;
         state.profile = null;
         state.staff = [];
+        state.trainingRegistrationProfile = null;
+        state.trainingRegistrationProfilePromise = null;
         state.columnFilters = {};
+        state.instructorColumnOrder = null;
+        state.instructorKnownYears = null;
         $('#appShell').classList.add('hidden');
         $('#loginScreen').classList.remove('hidden');
         $('#loginForm').reset();
