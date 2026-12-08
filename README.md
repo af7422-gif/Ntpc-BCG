@@ -1,22 +1,9 @@
 # Ntpc-BCG
 新北市卡介苗工作人員業務管理系統
 
-## 自動部署
+## 更新方式
 
-GitHub `main` 分支有新提交時，Apps Script 會在約 10 分鐘內自動更新程式碼與網頁部署（`deploy.js`），不需要手動複製貼上或使用 clasp。
-
-首次安裝（只需做一次）：
-
-1. 到 https://script.google.com/home/usersettings 開啟「Google Apps Script API」。
-2. Apps Script 編輯器 →「專案設定」→ 勾選「在編輯器中顯示 appsscript.json 資訊清單檔案」。
-3. 在編輯器新增指令碼檔案 `deploy`，貼上 `deploy.js` 內容；再把 `appsscript.json` 換成本 repo 的版本，儲存。
-4. 上方函式選單選 `setupAutoDeploy`，按「執行」，完成授權。
-
-注意事項：
-
-- 只有合併進 `main` 的修改才會上線；在 Apps Script 網頁編輯器直接修改的內容會被下一次自動部署覆蓋，請一律改 GitHub。
-- 新增程式檔（.js / .html）時，要加到 `deploy.js` 的 `AUTO_DEPLOY_CONFIG.files`。
-- 執行紀錄可在 Apps Script 左側「執行作業」查看；要停用請執行 `disableAutoDeploy`。
+修改合併進 GitHub `main` 後，將有變動的檔案（`code.js`、`Index.html`）內容複製貼上到 Apps Script 編輯器對應的檔案（`code`、`Index`），儲存後到「部署」→「管理部署作業」→ 編輯 →「版本」選「新版本」→「部署」。
 
 ## 歷年指導紀錄欄位格式
 
