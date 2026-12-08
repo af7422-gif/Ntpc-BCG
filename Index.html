@@ -753,8 +753,88 @@
         });
       }
 
-      function enterAppAfterPreload(profile, name, birthday) {
-        setLoginBusy(true, '驗證成功，正在載入資料…');
+      const SESSION_STORAGE_KEY = 'ntpcBcgSession';
+      const IDLE_TIMEOUT_MS = 30 * 60 * 1000;
+      const IDLE_WARNING_MS = 2 * 60 * 1000;
+      const IDLE_CHECK_INTERVAL_MS = 10 * 1000;
+      const ACTIVITY_SAVE_THROTTLE_MS = 5 * 1000;
+      const idleTimer = { intervalId: null, lastActivity: 0, lastSaved: 0, warned: false };
+
+      function readStoredSession() {
+        try {
+          const session = JSON.parse(sessionStorage.getItem(SESSION_STORAGE_KEY) || 'null');
+          if (!session || !session.profile || !session.name || !session.birthday) return null;
+          return session;
+        } catch (error) {
+          return null;
+        }
+      }
+
+      function saveSession() {
+        if (!state.profile || !state.user) return;
+        idleTimer.lastSaved = Date.now();
+        try {
+          sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({
+            profile: state.profile,
+            name: state.user.name,
+            birthday: state.user.birthday,
+            view: state.currentView,
+            lastActivity: idleTimer.lastActivity || Date.now()
+          }));
+        } catch (error) {
+          // 瀏覽器不允許儲存時，僅失去重新整理後保留登入的功能。
+        }
+      }
+
+      function clearStoredSession() {
+        try {
+          sessionStorage.removeItem(SESSION_STORAGE_KEY);
+        } catch (error) {
+          // 忽略無法存取 sessionStorage 的情況。
+        }
+      }
+
+      function recordActivity() {
+        if (!state.profile) return;
+        const now = Date.now();
+        idleTimer.lastActivity = now;
+        if (idleTimer.warned) {
+          idleTimer.warned = false;
+          $('#toast').classList.add('hidden');
+        }
+        if (now - idleTimer.lastSaved >= ACTIVITY_SAVE_THROTTLE_MS) saveSession();
+      }
+
+      function checkIdle() {
+        if (!state.profile) return;
+        const idleFor = Date.now() - idleTimer.lastActivity;
+        if (idleFor >= IDLE_TIMEOUT_MS) {
+          logout('閒置時間過長，已自動登出，請重新登入。');
+          return;
+        }
+        if (!idleTimer.warned && idleFor >= IDLE_TIMEOUT_MS - IDLE_WARNING_MS) {
+          idleTimer.warned = true;
+          const minutes = Math.max(1, Math.ceil((IDLE_TIMEOUT_MS - idleFor) / 60000));
+          notify(`您已閒置一段時間，約 ${minutes} 分鐘後將自動登出，移動滑鼠或按任意鍵即可繼續使用。`, true);
+          clearTimeout(state.toastTimer);
+        }
+      }
+
+      function startIdleTimer(lastActivity = Date.now()) {
+        idleTimer.lastActivity = lastActivity;
+        idleTimer.warned = false;
+        clearInterval(idleTimer.intervalId);
+        idleTimer.intervalId = setInterval(checkIdle, IDLE_CHECK_INTERVAL_MS);
+      }
+
+      function stopIdleTimer() {
+        clearInterval(idleTimer.intervalId);
+        idleTimer.intervalId = null;
+        idleTimer.warned = false;
+      }
+
+      function enterAppAfterPreload(profile, name, birthday, options = {}) {
+        setLoginBusy(true, options.restoring ? '正在恢復登入狀態…' : '驗證成功，正在載入資料…');
         const testToken = profile.testToken || '';
         const requests = [
           callServerMethod('getUnitStaffList', name, birthday, testToken),
@@ -777,7 +857,16 @@
             ? registrationResult.value
             : null;
           setLoginBusy(false);
-          enterApp(profile, name, birthday, { directory, annualResults, surveyProfile, trainingRegistrationProfile });
+          if (options.restoring && (!directory || directory.error)) {
+            clearStoredSession();
+            $('#loginMessage').textContent = '登入狀態已失效，請重新登入。';
+            return;
+          }
+          enterApp(profile, name, birthday, {
+            directory, annualResults, surveyProfile, trainingRegistrationProfile,
+            initialView: options.initialView,
+            lastActivity: options.lastActivity
+          });
         });
       }
 
@@ -798,6 +887,7 @@
         if (view === 'assistedTrainingSurvey') renderAssistedTrainingSurvey();
         if (view === 'healthCenterEvaluation') renderHealthCenterEvaluation();
         if (view === 'annual') loadAnnualResults();
+        saveSession();
       }
 
       function enterApp(profile, name, birthday, initialData = {}) {
@@ -852,7 +942,10 @@
           : (state.user.unit || (isSuperAdmin() ? '全部單位' : '服務單位未設定'));
         if (initialData.directory && !initialData.directory.error) renderDirectory();
         else renderDirectoryError(initialData.directory && initialData.directory.error || '清冊載入失敗。');
+        startIdleTimer(initialData.lastActivity || Date.now());
         setView(isSuperAdmin() ? 'overview' : 'personal');
+        if (initialData.initialView && initialData.initialView !== state.currentView) setView(initialData.initialView);
+        saveSession();
       }
 
       function showTesterStaffPicker(password, candidates) {
@@ -2682,6 +2775,7 @@
               if (directEdit) {
                 if (result && result.currentUserName) state.user.name = result.currentUserName;
                 if (result && result.currentUserBirthday) state.user.birthday = result.currentUserBirthday;
+                saveSession();
                 state.trainingRegistrationProfile = null;
                 state.trainingRegistrationProfilePromise = null;
                 if (returnToDetails) {
@@ -3132,7 +3226,10 @@
         if (!$('#modalRoot').querySelector('.modal-backdrop')) return;
         closeTopModal();
       });
-      $('#logoutButton').addEventListener('click', () => {
+      function logout(message = '') {
+        stopIdleTimer();
+        clearStoredSession();
+        closeAllModals();
         if (state.profile && state.profile.testToken) {
           google.script.run.revokeTesterSession(state.profile.testToken);
         }
@@ -3150,7 +3247,42 @@
         $('#loginMessage').textContent = '';
         $('#staffTableBody').innerHTML = '';
         setView('overview');
+        if (message) {
+          $('#loginMessage').textContent = message;
+          notify(message, true);
+        }
+      }
+
+      function closeAllModals() {
+        $('#modalRoot').innerHTML = '';
+        if (bodyScrollStyles) {
+          document.body.style.overflow = bodyScrollStyles.overflow;
+          document.body.style.paddingRight = bodyScrollStyles.paddingRight;
+          bodyScrollStyles = null;
+        }
+      }
+
+      $('#logoutButton').addEventListener('click', () => logout());
+      ['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart', 'scroll'].forEach(eventName => {
+        document.addEventListener(eventName, recordActivity, { passive: true, capture: true });
       });
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') checkIdle();
+      });
+
+      const storedSession = readStoredSession();
+      if (storedSession) {
+        if (Date.now() - Number(storedSession.lastActivity || 0) >= IDLE_TIMEOUT_MS) {
+          clearStoredSession();
+          $('#loginMessage').textContent = '閒置時間過長，已自動登出，請重新登入。';
+        } else {
+          enterAppAfterPreload(storedSession.profile, storedSession.name, storedSession.birthday, {
+            restoring: true,
+            initialView: storedSession.view,
+            lastActivity: Number(storedSession.lastActivity)
+          });
+        }
+      }
     })();
   </script>
 </body>
